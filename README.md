@@ -51,3 +51,13 @@ dentro desta pasta.
   por causa da limitação do desenho 2D.
 - Suporte a `prefers-reduced-motion`: quem tiver essa preferência ativada no
   sistema vê a pose de impacto de cada movimento em vez da animação.
+
+## 🤝 Contribuindo
+
+Contribuições são bem-vindas! Veja o [CONTRIBUTING.md](CONTRIBUTING.md) para
+saber como propor mudanças.
+
+## 📄 Licença
+
+Este projeto está licenciado sob a licença MIT. Consulte o arquivo
+[LICENSE](LICENSE) para mais informações.
