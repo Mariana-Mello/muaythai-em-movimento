@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Treino Funcional — Muay Thai em Movimento</title>
+<meta name="description" content="Treino funcional para lutadores de Muay Thai, organizado por padrões de movimento (agachar, dobradiça de quadril, empurrar, puxar, core) e demonstrado em animação.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#170a0e;
+    --panel:#241119;
+    --panel-2:#2c1620;
+    --ink:#f4e9dc;
+    --ink-dim:#c9b6a6;
+    --ink-faint:#8f7a6f;
+    --gold:#e8b54a;
+    --red:#e23b2e;
+    --blue:#5b90cc;
+    --line:rgba(244,233,220,.12);
+    --rope:rgba(244,233,220,.22);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:'Archivo',system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--gold);color:#1c0d11}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+
+  .ropes{max-width:1060px;margin:0 auto;padding:26px 20px;display:grid;gap:9px}
+  .ropes i{display:block;height:2px;background:linear-gradient(90deg,transparent,var(--rope) 12%,var(--rope) 88%,transparent);border-radius:2px}
+
+  header{padding:48px 0 10px}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;margin-bottom:14px}
+  h1{font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(40px,7.5vw,74px);line-height:.95;text-transform:uppercase}
+  h1 .strike{color:var(--red)}
+  header p.lead{margin-top:16px;color:var(--ink-dim);font-size:17px;max-width:56ch}
+  .page-link{
+    display:inline-block;margin-top:18px;
+    font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.06em;
+    color:var(--gold);text-decoration:none;border:1px solid var(--line);
+    padding:9px 16px;border-radius:999px;transition:all .18s ease;
+  }
+  .page-link:hover{border-color:var(--gold);background:rgba(232,181,74,.08)}
+
+  nav.chips{position:sticky;top:0;z-index:50;background:rgba(23,10,14,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav.chips .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+  nav.chips .wrap::-webkit-scrollbar{display:none}
+  .chip{
+    white-space:nowrap;font-family:'Archivo',sans-serif;font-weight:600;font-size:13px;letter-spacing:.05em;text-transform:uppercase;
+    color:var(--ink-dim);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 15px;transition:all .18s ease;
+  }
+  .chip:hover{color:var(--ink);border-color:var(--ink-faint)}
+  .chip[data-c="aq"]:hover{border-color:var(--blue)}
+  .chip[data-c="fo"]:hover{border-color:var(--red)}
+  .chip[data-c="ex"]:hover{border-color:var(--gold)}
+
+  section.block{padding:36px 0 6px}
+  .block-head{margin-bottom:22px}
+  .block-head .tag{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+  .block-head h2{font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(28px,5vw,42px);text-transform:uppercase;margin-top:6px}
+  .block-head p{color:var(--ink-dim);max-width:62ch;margin-top:8px}
+  .t-blue{color:var(--blue)} .t-red{color:var(--red)} .t-gold{color:var(--gold)} .t-cream{color:var(--ink-dim)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .stage{
+    background:linear-gradient(180deg,var(--panel-2),var(--panel));border-bottom:1px solid var(--line);
+    display:flex;justify-content:center;align-items:flex-end;padding:8px 0 0;position:relative;
+  }
+  .stage svg{width:210px;max-width:88%;height:auto;display:block}
+  .stage .replay{
+    position:absolute;right:10px;top:10px;appearance:none;border:1px solid var(--line);
+    background:rgba(23,10,14,.55);color:var(--ink-dim);border-radius:8px;
+    font-family:'IBM Plex Mono',monospace;font-size:11px;padding:4px 9px;cursor:pointer;
+  }
+  .stage .replay:hover{color:var(--ink);border-color:var(--ink-faint)}
+  .info{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .info h3{font-family:'Anton',sans-serif;font-weight:400;font-size:23px;text-transform:uppercase;letter-spacing:.02em}
+  .why{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--gold)}
+  .desc{color:var(--ink-dim);font-size:14.5px}
+  .rx{
+    margin-top:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center;
+    font-family:'IBM Plex Mono',monospace;font-size:12px;padding-top:10px;border-top:1px dashed var(--line);
+  }
+  .rx span{border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--ink);background:rgba(244,233,220,.05)}
+  .dica{
+    margin-top:10px;font-size:13.5px;color:var(--ink-dim);
+    background:rgba(232,181,74,.07);border-left:3px solid var(--gold);
+    padding:8px 12px;border-radius:0 8px 8px 0;
+  }
+  .dica b{color:var(--gold);font-weight:600}
+
+  /* sessão exemplo */
+  .session{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px 26px 10px;margin-top:8px}
+  .round{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:baseline;padding:14px 0;border-bottom:1px dashed var(--line)}
+  .round:last-child{border-bottom:0}
+  .round .n{font-family:'Anton',sans-serif;font-size:24px;color:var(--gold)}
+  .round h4{font-size:15.5px;font-weight:600}
+  .round p{color:var(--ink-dim);font-size:13.5px;margin-top:2px}
+  .round .time{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--ink-faint);white-space:nowrap}
+  .session-note{color:var(--ink-faint);font-size:13px;margin-top:14px;max-width:70ch}
+
+  footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 44px;color:var(--ink-faint);font-size:13px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+  footer b{color:var(--ink-dim);font-weight:600}
+  footer a{color:var(--gold);text-decoration:none}
+
+  @media (max-width:760px){
+    .round{grid-template-columns:44px 1fr}
+    .round .time{grid-column:2}
+  }
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Muay Thai · Preparação física</p>
+    <h1>Treino <span class="strike">funcional</span></h1>
+    <p class="lead">Treino funcional é treinar movimentos, não músculos isolados. Aqui os exercícios estão organizados pelos padrões que a luta exige — agachar, dobrar o quadril, empurrar, puxar e estabilizar o tronco — porque é assim que a força vira golpe dentro do ringue.</p>
+    <a class="page-link" href="muaythai-em-movimento.html">← Dicionário de golpes</a>
+    <a class="page-link" href="aquecimento-condicionamento.html" style="margin-left:8px">Aquecimento e condicionamento →</a>
+  </div>
+</header>
+
+<div class="ropes" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<nav class="chips" aria-label="Padrões de movimento">
+  <div class="wrap">
+    <a class="chip" data-c="aq" href="#agachar">Agachar</a>
+    <a class="chip" data-c="fo" href="#dobradica">Dobradiça de quadril</a>
+    <a class="chip" data-c="ex" href="#empurrarpuxar">Empurrar e puxar</a>
+    <a class="chip" href="#core">Core funcional</a>
+    <a class="chip" href="#circuito">Circuito exemplo</a>
+  </div>
+</nav>
+
+<main>
+  <section class="block" id="agachar">
+    <div class="wrap">
+      <div class="block-head">
+        <span class="tag t-blue">■ Padrão 1 · Sentar e levantar</span>
+        <h2>Agachar</h2>
+        <p>A base de sustentação do lutador. Toda a força do chute, do teep e da defesa começa em pernas que aguentam o próprio peso com controle — e depois, carga.</p>
+      </div>
+      <div class="grid" data-cards="agachar"></div>
+    </div>
+  </section>
+
+  <section class="block" id="dobradica">
+    <div class="wrap">
+      <div class="block-head">
+        <span class="tag t-red">■ Padrão 2 · A fonte de potência</span>
+        <h2>Dobradiça de quadril</h2>
+        <p>Se existe um segredo de força no Muay Thai, é este: o quadril. O direto que apaga, o chute que quebra e a joelhada que projeta — todos nascem da dobradiça de quadril. Treiná-la é treinar potência.</p>
+      </div>
+      <div class="grid" data-cards="dobradica"></div>
+    </div>
+  </section>
+
+  <section class="block" id="empurrarpuxar">
+    <div class="wrap">
+      <div class="block-head">
+        <span class="tag t-gold">■ Padrão 3 · Empurrar e puxar</span>
+        <h2>Empurrar e puxar</h2>
+        <p>Socar é empurrar; controlar o clinch e manter a postura é puxar. Treinar os dois em equilíbrio deixa os ombros fortes e saudáveis para aguentar milhares de golpes ao longo do tempo.</p>
+      </div>
+      <div class="grid" data-cards="empurrarpuxar"></div>
+    </div>
+  </section>
+
+  <section class="block" id="core">
+    <div class="wrap">
+      <div class="block-head">
+        <span class="tag t-cream">■ Padrão 4 · O elo da corrente</span>
+        <h2>Core funcional</h2>
+        <p>O tronco é a ponte entre a força das pernas e a ponta do golpe. Um core funcional não é só abdômen forte: é um tronco que <em>não deixa</em> a força vazar — que resiste à torção e transfere tudo para o alvo.</p>
+      </div>
+      <div class="grid" data-cards="core"></div>
+    </div>
+  </section>
+
+  <div class="ropes" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <section class="block" id="circuito">
+    <div class="wrap">
+      <div class="block-head">
+        <span class="tag t-gold">■ Um padrão de cada, sem pressa</span>
+        <h2>Circuito funcional — 30–40 min</h2>
+        <p>Um circuito equilibrado toca todos os padrões numa sessão. Faça em formato de estações e repita as voltas conforme seu preparo.</p>
+      </div>
+      <div class="session">
+        <div class="round"><span class="n">01</span><div><h4>Agachamento</h4><p>Padrão de agachar. Controle a descida, suba com firmeza.</p></div><span class="time">3 × 12</span></div>
+        <div class="round"><span class="n">02</span><div><h4>Levantamento terra romeno</h4><p>Dobradiça de quadril com carga. A base da potência.</p></div><span class="time">3 × 10</span></div>
+        <div class="round"><span class="n">03</span><div><h4>Flexão de braço</h4><p>Empurrar. Corpo rígido como uma prancha em movimento.</p></div><span class="time">3 × máx</span></div>
+        <div class="round"><span class="n">04</span><div><h4>Remada curvada</h4><p>Puxar. Equilibra o ombro e sustenta a postura.</p></div><span class="time">3 × 12</span></div>
+        <div class="round"><span class="n">05</span><div><h4>Agachamento búlgaro</h4><p>Força e equilíbrio da perna de apoio, uma de cada vez.</p></div><span class="time">3 × 8 / perna</span></div>
+        <div class="round"><span class="n">06</span><div><h4>Bird dog + prancha</h4><p>Fechamento de core: estabilidade e anti-rotação.</p></div><span class="time">3 rodadas</span></div>
+        <p class="session-note">Descanso entre estações: 45–60 segundos. Comece leve para aprender o movimento — <b>técnica antes de carga, sempre</b>. Faça o funcional em dias de treino leve de Muay Thai, ou depois da parte técnica, e ajuste tudo com seu kru ou um profissional de educação física.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Muay Thai em Movimento</b> · <a href="muaythai-em-movimento.html">dicionário de golpes</a> · <a href="aquecimento-condicionamento.html">aquecimento e condicionamento</a> · treino funcional · <a href="regras-e-faltas.html">regras e etiqueta</a></p>
+    <p>As animações são ilustrativas — pratique sempre com acompanhamento profissional.</p>
+  </div>
+</footer>
+
+<script>
+/* ══════════════════════════════════════════════════════════
+   MOTOR DE ANIMAÇÃO — boneco articulado (mesmo motor das outras páginas)
+══════════════════════════════════════════════════════════ */
+const L = { torso:55, neck:8, headR:12, ua:28, fa:26, th:38, sh:38, foot:12 };
+const HIP = { x:88, y:152 };
+const GROUND_Y = 228;
+
+const BASES = {
+  GUARD: { hx:0,hy:0, torso:-78, faU:85, faL:-65, baU:105, baL:-75, flU:70, flL:82, blU:110, blL:98 },
+  STAND: { hx:0,hy:0, torso:-88, faU:95, faL:92, baU:98, baL:95, flU:80, flL:85, blU:100, blL:95 },
+  PLANK: { hx:0,hy:30, torso:-8, faU:85, faL:88, baU:80, baL:84, flU:143, flL:148, blU:147, blL:143 },
+  FLOOR: { hx:0,hy:70, torso:178, faU:-20, faL:-10, baU:-15, baL:-5, flU:-65, flL:105, blU:-58, blL:100 },
+  HINGE: { hx:-6,hy:8, torso:-30, faU:90, faL:90, baU:92, baL:92, flU:70, flL:95, blU:95, blL:98 },
+  BRIDGE:{ hx:0,hy:58, torso:155, faU:15, faL:10, baU:18, baL:12, flU:-55, flL:80, blU:-58, blL:82 },
+  QUAD:  { hx:0,hy:30, torso:-6, faU:92, faL:90, baU:92, baL:90, flU:92, flL:175, blU:92, blL:175 }
+};
+
+const rad = a => a*Math.PI/180;
+const pt = (o,len,ang) => [ o[0]+len*Math.cos(rad(ang)), o[1]+len*Math.sin(rad(ang)) ];
+const EASE = { lin:t=>t, in:t=>t*t, out:t=>1-(1-t)*(1-t), io:t=>t*t*(3-2*t) };
+
+function makeFighter(svg, glove){
+  const NS='http://www.w3.org/2000/svg';
+  const mk=(tag,attrs)=>{const el=document.createElementNS(NS,tag);for(const k in attrs)el.setAttribute(k,attrs[k]);svg.appendChild(el);return el;};
+  mk('line',{x1:16,y1:GROUND_Y,x2:214,y2:GROUND_Y,stroke:'rgba(244,233,220,.18)','stroke-width':2,'stroke-dasharray':'2 6','stroke-linecap':'round'});
+  const backStyle={stroke:'#7d6a60','stroke-width':5,'stroke-linecap':'round',fill:'none'};
+  const frontStyle={stroke:'#f4e9dc','stroke-width':5.5,'stroke-linecap':'round',fill:'none'};
+  const el={
+    bLeg:mk('polyline',backStyle), bArm:mk('polyline',backStyle),
+    bGlove:mk('circle',{r:5.5,fill:'#9a4038'}),
+    torso:mk('line',{...frontStyle,'stroke-width':6}),
+    head:mk('circle',{r:L.headR,fill:'#f4e9dc'}),
+    fLeg:mk('polyline',frontStyle), fArm:mk('polyline',frontStyle),
+    fGlove:mk('circle',{r:6,fill:glove})
+  };
+  function setPose(p){
+    const hip=[HIP.x+p.hx,HIP.y+p.hy];
+    const sh=pt(hip,L.torso,p.torso);
+    const headC=pt(sh,L.neck+L.headR,p.torso);
+    const eF=pt(sh,L.ua,p.faU), wF=pt(eF,L.fa,p.faL);
+    const eB=pt(sh,L.ua,p.baU), wB=pt(eB,L.fa,p.baL);
+    const kF=pt(hip,L.th,p.flU), fF=pt(kF,L.sh,p.flL);
+    const kB=pt(hip,L.th,p.blU), fB=pt(kB,L.sh,p.blL);
+    const toe=(f,k)=>pt(f,L.foot,f[0]>=k[0]?8:-172);
+    const line=a=>a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+    el.torso.setAttribute('x1',hip[0]);el.torso.setAttribute('y1',hip[1]);
+    el.torso.setAttribute('x2',sh[0]);el.torso.setAttribute('y2',sh[1]);
+    el.head.setAttribute('cx',headC[0]);el.head.setAttribute('cy',headC[1]);
+    el.fArm.setAttribute('points',line([sh,eF,wF]));
+    el.bArm.setAttribute('points',line([sh,eB,wB]));
+    el.fLeg.setAttribute('points',line([hip,kF,fF,toe(fF,kF)]));
+    el.bLeg.setAttribute('points',line([hip,kB,fB,toe(fB,kB)]));
+    el.fGlove.setAttribute('cx',wF[0]);el.fGlove.setAttribute('cy',wF[1]);
+    el.bGlove.setAttribute('cx',wB[0]);el.bGlove.setAttribute('cy',wB[1]);
+  }
+  return { setPose };
+}
+
+
+/* poses de exercícios funcionais */
+const X = {
+  squatDn:{hy:24,flU:28,flL:100,blU:152,blL:78,faU:-5,faL:0,baU:0,baL:5,torso:-80},
+  jumpUp:{hy:-26,flU:85,flL:88,blU:95,blL:92,faU:-100,faL:-95,baU:-80,baL:-85,torso:-90},
+  lungeDn:{hy:22,flU:12,flL:88,blU:150,blL:118,faU:95,faL:92,baU:98,baL:95,torso:-84},
+  bulgDn:{hy:26,flU:34,flL:112,blU:150,blL:66,faU:38,faL:20,baU:44,baL:26,torso:-78},
+  pushDn:{hy:40,faU:118,faL:48,baU:112,baL:44,flU:152,flL:152,blU:156,blL:148},
+  rdlUp:{hx:0,hy:0,torso:-86,faU:95,faL:92,baU:96,baL:93,flU:80,flL:88,blU:98,blL:95},
+  swingBack:{hx:-6,hy:10,torso:-32,faU:112,faL:122,baU:114,baL:124,flU:72,flL:96,blU:96,blL:98},
+  swingTop:{hx:2,hy:-4,torso:-90,faU:6,faL:4,baU:9,baL:6,flU:80,flL:86,blU:100,blL:95},
+  bridgeUp:{hy:40,flU:-72,blU:-74},
+  rowPull:{faU:205,faL:-30,baU:205,baL:-30},
+  birddogEx:{faU:-4,faL:-2,blU:182,blL:180},
+  climbF:{flU:60,flL:120},
+  climbB:{blU:62,blL:122}
+};
+
+/* animações: { base, steps:[{p,d,e,hold}] } */
+const ANIMS = {
+  squat:{base:'STAND',steps:[ {p:{},d:260}, {p:X.squatDn,d:420,e:'io',hold:200}, {p:{},d:380,e:'io',hold:340} ]},
+  lunge:{base:'STAND',steps:[ {p:{},d:280}, {p:X.lungeDn,d:400,e:'io',hold:220}, {p:{},d:380,e:'io',hold:340} ]},
+  bulgarian:{base:'STAND',steps:[ {p:{},d:280}, {p:X.bulgDn,d:440,e:'io',hold:220}, {p:{},d:400,e:'io',hold:340} ]},
+  rdl:{base:'HINGE',steps:[ {p:X.rdlUp,d:560,e:'io',hold:150}, {p:{},d:560,e:'io',hold:260} ]},
+  swing:{base:'STAND',steps:[ {p:X.swingBack,d:300,e:'io'}, {p:X.swingTop,d:240,e:'out'} ]},
+  bridge:{base:'BRIDGE',steps:[ {p:{},d:300}, {p:X.bridgeUp,d:420,e:'io',hold:220}, {p:{},d:420,e:'io',hold:300} ]},
+  pushup:{base:'PLANK',steps:[ {p:{},d:300}, {p:X.pushDn,d:420,e:'io',hold:160}, {p:{},d:400,e:'io',hold:320} ]},
+  row:{base:'HINGE',steps:[ {p:{},d:240}, {p:X.rowPull,d:260,e:'out',hold:120}, {p:{},d:300,e:'io',hold:220} ]},
+  birddog:{base:'QUAD',steps:[ {p:{},d:300}, {p:X.birddogEx,d:400,e:'out',hold:280}, {p:{},d:380,e:'io',hold:320} ]},
+  plank:{base:'PLANK',steps:[ {p:{hy:31},d:800,e:'io'}, {p:{},d:800,e:'io'} ]},
+  climber:{base:'PLANK',steps:[ {p:X.climbF,d:200,e:'io'}, {p:{},d:120,e:'io'}, {p:X.climbB,d:200,e:'io'}, {p:{},d:120,e:'io'} ]}
+};
+
+const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const active = new Set();
+let lastT = performance.now();
+
+function makeRunner(svg, animName, glove){
+  const fighter = makeFighter(svg, glove);
+  const anim = ANIMS[animName] || ANIMS.shadow;
+  const base = BASES[anim.base] || BASES.GUARD;
+  const steps = anim.steps;
+  const state = {
+    i:0, t:0, holding:false, base,
+    from:{...base}, to:{...base, ...steps[0].p},
+    fighter, steps,
+    restart(){ this.i=0; this.t=0; this.holding=false; this.from={...this.base}; this.to={...this.base,...this.steps[0].p}; }
+  };
+  if (REDUCED){
+    let peak = {...base};
+    for (const s of steps){ if (Object.keys(s.p).length > 1) peak = {...base, ...s.p}; }
+    fighter.setPose(peak);
+    return {state, static:true};
+  }
+  fighter.setPose(base);
+  return {state, static:false};
+}
+
+function advance(s){
+  s.from = {...s.to};
+  s.i = (s.i + 1) % s.steps.length;
+  s.to = {...s.base, ...s.steps[s.i].p};
+  s.t = 0; s.holding = false;
+}
+function tick(now){
+  const dt = Math.min(now - lastT, 60);
+  lastT = now;
+  for (const r of active){
+    const s = r.state;
+    const step = s.steps[s.i];
+    s.t += dt;
+    if (!s.holding){
+      const k = Math.min(s.t / step.d, 1);
+      const ek = EASE[step.e || 'lin'](k);
+      const pose = {};
+      for (const key in s.base) pose[key] = s.from[key] + (s.to[key]-s.from[key])*ek;
+      s.fighter.setPose(pose);
+      if (k >= 1){
+        if (step.hold){ s.holding = true; s.t = 0; }
+        else advance(s);
+      }
+    } else if (s.t >= step.hold){
+      advance(s);
+    }
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+/* ══════════════════════════════════════════════════════════
+   CONTEÚDO — treino funcional (organizado por PADRÃO de movimento)
+══════════════════════════════════════════════════════════ */
+const EXERCISES = {
+agachar: [
+  { nome:'Agachamento', anim:'squat', glove:'#5b90cc',
+    why:'força de perna · base do chute',
+    desc:'O padrão mais básico do corpo humano: sentar e levantar. Perna forte é chute mais pesado, teep mais firme e uma base que não afunda no clinch.',
+    rx:['4 × 12–15','peso do corpo ou carga'],
+    dica:'Desça até a coxa ficar paralela ao chão, <b>joelhos na direção dos pés</b> e calcanhar sempre apoiado.' },
+  { nome:'Afundo', anim:'lunge', glove:'#5b90cc',
+    why:'força unilateral · equilíbrio',
+    desc:'Uma perna de cada vez — exatamente como na luta, onde todo chute acontece apoiado em um pé só. Também corrige diferenças de força entre as pernas.',
+    rx:['3 × 10 por perna','alternado'],
+    dica:'O joelho de trás desce em direção ao chão <b>sem encostar</b>. Tronco vertical o tempo todo.' },
+  { nome:'Agachamento búlgaro', anim:'bulgarian', glove:'#5b90cc',
+    why:'força e estabilidade da base',
+    desc:'Afundo com o pé de trás elevado, jogando quase todo o peso na perna da frente. Constrói a força e o equilíbrio da perna de apoio, a que sustenta você enquanto a outra chuta.',
+    rx:['3 × 8 por perna','controle na descida'],
+    dica:'Desça devagar e sinta o <b>glúteo da frente</b> trabalhar. Se cambalear, segure num apoio até ganhar estabilidade.' }
+],
+dobradica: [
+  { nome:'Levantamento terra romeno', anim:'rdl', glove:'#e23b2e',
+    why:'dobradiça de quadril · potência do golpe',
+    desc:'A dobradiça de quadril é a fonte de potência de quase todo golpe: o direto, o chute e a joelhada nascem do quadril indo para frente. O terra romeno ensina esse movimento com segurança e fortalece toda a cadeia posterior.',
+    rx:['4 × 10','carga moderada'],
+    dica:'Empurre o <b>quadril para trás</b>, não dobre a lombar. Barra ou peso deslizando rente às pernas, coluna longa.' },
+  { nome:'Balanço (swing)', anim:'swing', glove:'#e23b2e',
+    why:'dobradiça explosiva · potência rápida',
+    desc:'A versão explosiva da dobradiça de quadril. O impulso vem de um estalo do quadril para frente — o mesmo gesto que projeta a joelhada e dá o "tranco" no chute. Ideal com kettlebell ou halter.',
+    rx:['4 × 12','ritmo forte'],
+    dica:'O peso sobe pela <b>força do quadril</b>, não pelos braços. Braços só acompanham, como uma corda.' },
+  { nome:'Ponte de glúteo', anim:'bridge', glove:'#e23b2e',
+    why:'ativação de glúteo · saúde da lombar',
+    desc:'Deitado, os quadris sobem apertando o glúteo. Fortalece o motor da extensão de quadril e protege a lombar de quem gira muito para chutar e socar.',
+    rx:['3 × 15','segure 1s no topo'],
+    dica:'Suba pela <b>força do glúteo</b>, não empurrando com a lombar. No topo, corpo em linha reta dos joelhos aos ombros.' }
+],
+empurrarpuxar: [
+  { nome:'Flexão de braço', anim:'pushup', glove:'#e8b54a',
+    why:'empurrar · força de soco',
+    desc:'O padrão de empurrar. Fortalece peito, ombro e tríceps — a cadeia que projeta o soco e disputa espaço no clinch.',
+    rx:['4 × 10–20','até quase a falha'],
+    dica:'Corpo em <b>linha reta</b> da cabeça ao calcanhar. Se pesar, apoie os joelhos: técnica antes de número.' },
+  { nome:'Remada curvada', anim:'row', glove:'#e8b54a',
+    why:'puxar · equilíbrio postural',
+    desc:'O padrão de puxar, que equilibra tanto empurrão. Fortalece as costas e os ombros por trás — essencial para a postura, para o clinch e para proteger o ombro de quem soca muito.',
+    rx:['4 × 10–12','carga moderada'],
+    dica:'Puxe levando o <b>cotovelo para trás</b> e apertando as escápulas. Tronco firme na dobradiça, sem balançar.' }
+],
+core: [
+  { nome:'Bird dog', anim:'birddog', glove:'#f4e9dc',
+    why:'anti-rotação · estabilidade',
+    desc:'De quatro apoios, você estende o braço e a perna opostos e segura sem torcer o tronco. Treina o core a resistir à rotação — a mesma estabilidade que transfere a força do chão para o golpe.',
+    rx:['3 × 8 por lado','2s de pausa no topo'],
+    dica:'O <b>quadril não gira</b>: imagine equilibrar um copo de água na lombar enquanto estende os membros.' },
+  { nome:'Prancha', anim:'plank', glove:'#f4e9dc',
+    why:'anti-extensão · rigidez de tronco',
+    desc:'Isometria que ensina o tronco a ficar rígido sob tensão — a mesma rigidez que segura uma joelhada no abdômen e sustenta a postura no clinch.',
+    rx:['3 × 40–60s'],
+    dica:'Aperte abdômen e glúteo como se fosse <b>receber um golpe</b>. Quadril nem alto nem caído.' },
+  { nome:'Escalador', anim:'climber', glove:'#f4e9dc',
+    why:'core dinâmico · coordenação',
+    desc:'Na prancha, os joelhos alternam em direção ao peito. Une a estabilidade do tronco com o padrão de elevação de joelho da joelhada e do check.',
+    rx:['3 × 30s','ritmo controlado'],
+    dica:'O quadril fica <b>estável</b>: quem se move são as pernas, não as costas.' }
+]
+};
+
+function svgStage(anim, label){
+  return `<div class="stage">
+    <svg data-fighter data-anim="${anim}" viewBox="0 0 230 250" role="img" aria-label="Animação demonstrando: ${label}"></svg>
+    <button class="replay" type="button" title="Reiniciar animação">↺ repetir</button>
+  </div>`;
+}
+for (const cat in EXERCISES){
+  const grid = document.querySelector(`[data-cards="${cat}"]`);
+  grid.innerHTML = EXERCISES[cat].map(x=>`
+    <article class="card" data-glove="${x.glove}">
+      ${svgStage(x.anim, x.nome)}
+      <div class="info">
+        <h3>${x.nome}</h3>
+        <p class="why">${x.why}</p>
+        <p class="desc">${x.desc}</p>
+        <p class="dica">${x.dica}</p>
+        <p class="rx">${x.rx.map(r=>`<span>${r}</span>`).join('')}</p>
+      </div>
+    </article>`).join('');
+}
+
+const observer = new IntersectionObserver(entries=>{
+  for (const en of entries){
+    const r = en.target.__runner;
+    if (!r || r.static) continue;
+    if (en.isIntersecting) active.add(r); else active.delete(r);
+  }
+},{ threshold:.15 });
+
+document.querySelectorAll('svg[data-fighter]').forEach(svg=>{
+  const card = svg.closest('.card');
+  const glove = card ? card.dataset.glove : '#e8b54a';
+  const runner = makeRunner(svg, svg.dataset.anim, glove);
+  svg.__runner = runner;
+  observer.observe(svg);
+});
+document.querySelectorAll('.replay').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const r = btn.parentElement.querySelector('svg').__runner;
+    if (r && !r.static) r.state.restart();
+  });
+});
+
+</script>
+</body>
+</html>

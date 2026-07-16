@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regras, Faltas e Etiqueta — Muay Thai em Movimento</title>
+<meta name="description" content="Guia completo das regras e faltas do Muay Thai e da etiqueta da academia: como se pontua, o que é proibido, como tratar o mestre e os colegas de treino, e o que fazer no dia de troca de graduação.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#170a0e; --panel:#241119; --panel-2:#2c1620;
+    --ink:#f4e9dc; --ink-dim:#c9b6a6; --ink-faint:#8f7a6f;
+    --gold:#e8b54a; --red:#e23b2e; --blue:#5b90cc; --green:#6bbf7a;
+    --line:rgba(244,233,220,.12); --rope:rgba(244,233,220,.22);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:'Archivo',system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--gold);color:#1c0d11}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+  .ropes{max-width:1000px;margin:0 auto;padding:26px 20px;display:grid;gap:9px}
+  .ropes i{display:block;height:2px;background:linear-gradient(90deg,transparent,var(--rope) 12%,var(--rope) 88%,transparent);border-radius:2px}
+
+  header{padding:48px 0 10px}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;margin-bottom:14px}
+  h1{font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(40px,7.5vw,74px);line-height:.95;text-transform:uppercase}
+  h1 .strike{color:var(--red)}
+  header p.lead{margin-top:16px;color:var(--ink-dim);font-size:17px;max-width:60ch}
+  .page-link{display:inline-block;margin-top:18px;font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.06em;color:var(--gold);text-decoration:none;border:1px solid var(--line);padding:9px 16px;border-radius:999px;transition:all .18s ease}
+  .page-link:hover{border-color:var(--gold);background:rgba(232,181,74,.08)}
+
+  nav.chips{position:sticky;top:0;z-index:50;background:rgba(23,10,14,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav.chips .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+  nav.chips .wrap::-webkit-scrollbar{display:none}
+  .chip{white-space:nowrap;font-family:'Archivo',sans-serif;font-weight:600;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-dim);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 15px;transition:all .18s ease}
+  .chip:hover{color:var(--ink);border-color:var(--ink-faint)}
+
+  section.block{padding:38px 0 6px}
+  .block-head{margin-bottom:22px}
+  .block-head .tag{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+  .block-head h2{font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(28px,5vw,42px);text-transform:uppercase;margin-top:6px}
+  .block-head p{color:var(--ink-dim);max-width:66ch;margin-top:8px}
+  .t-blue{color:var(--blue)} .t-red{color:var(--red)} .t-gold{color:var(--gold)} .t-green{color:var(--green)} .t-cream{color:var(--ink-dim)}
+
+  .prose{max-width:70ch}
+  .prose p{color:var(--ink-dim);margin-bottom:14px}
+  .prose p b{color:var(--ink);font-weight:600}
+
+  /* cartões genéricos */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .card h3{font-family:'Anton',sans-serif;font-weight:400;font-size:20px;text-transform:uppercase;letter-spacing:.02em;margin-bottom:6px}
+  .card .thai{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--gold);margin-bottom:8px}
+  .card p{color:var(--ink-dim);font-size:14.5px}
+
+  /* hierarquia de pontuação */
+  .ladder{display:grid;gap:10px;counter-reset:step;max-width:70ch}
+  .ladder .rung{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:baseline;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .ladder .rung .k{font-family:'Anton',sans-serif;font-size:22px;color:var(--gold)}
+  .ladder .rung h4{font-size:15.5px;font-weight:700}
+  .ladder .rung p{color:var(--ink-dim);font-size:13.5px;margin-top:2px}
+
+  /* faltas */
+  .fouls{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+  .foul{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--red);border-radius:0 12px 12px 0;padding:14px 16px}
+  .foul h4{font-size:15px;font-weight:700;margin-bottom:4px}
+  .foul p{color:var(--ink-dim);font-size:13.5px}
+  .penalty{margin-top:16px;background:rgba(226,59,46,.08);border:1px solid rgba(226,59,46,.3);border-radius:12px;padding:16px 18px;max-width:70ch}
+  .penalty b{color:var(--red)}
+  .penalty p{color:var(--ink-dim);font-size:14.5px}
+
+  /* etiqueta — colunas */
+  .etq{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:6px}
+  .etq .col{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+  .etq .col h3{font-family:'Anton',sans-serif;font-weight:400;font-size:22px;text-transform:uppercase;margin-bottom:4px}
+  .etq .col .sub{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+  .etq ul{list-style:none;display:grid;gap:11px}
+  .etq li{color:var(--ink-dim);font-size:14.5px;padding-left:20px;position:relative}
+  .etq li::before{content:"›";position:absolute;left:2px;top:-1px;color:var(--gold);font-weight:700}
+  .etq li b{color:var(--ink);font-weight:600}
+
+  /* dia de troca */
+  .steps{display:grid;gap:12px;max-width:74ch}
+  .step{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px dashed var(--line)}
+  .step:last-child{border-bottom:0}
+  .step .n{font-family:'Anton',sans-serif;font-size:24px;color:var(--gold)}
+  .step h4{font-size:16px;font-weight:700}
+  .step p{color:var(--ink-dim);font-size:14px;margin-top:3px}
+  .callout{background:rgba(232,181,74,.07);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:14px 18px;margin:18px 0 0;max-width:74ch}
+  .callout b{color:var(--gold)}
+  .callout p{color:var(--ink-dim);font-size:14.5px}
+
+  .note{font-size:13px;color:var(--ink-faint);max-width:74ch;margin-top:16px;font-style:italic}
+
+  footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 44px;color:var(--ink-faint);font-size:13px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+  footer b{color:var(--ink-dim);font-weight:600}
+  footer a{color:var(--gold);text-decoration:none}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Muay Thai · A arte e suas leis</p>
+    <h1>Regras, faltas <span class="strike">e etiqueta</span></h1>
+    <p class="lead">O Muay Thai não é só golpe: é conduta. Aqui você encontra como uma luta funciona e é pontuada, o que é proibido no ringue, e — tão importante quanto — como se portar na academia: com o mestre, com os colegas de treino e no dia da sua troca de graduação.</p>
+    <a class="page-link" href="muaythai-em-movimento.html">← Dicionário de golpes</a>
+  </div>
+</header>
+
+<div class="ropes" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<nav class="chips" aria-label="Seções">
+  <div class="wrap">
+    <a class="chip" href="#a-luta">A luta</a>
+    <a class="chip" href="#pontuacao">Pontuação</a>
+    <a class="chip" href="#vitoria">Como se vence</a>
+    <a class="chip" href="#faltas">Faltas</a>
+    <a class="chip" href="#etiqueta">Etiqueta</a>
+    <a class="chip" href="#dia-de-troca">Dia de troca</a>
+  </div>
+</nav>
+
+<main>
+  <!-- A LUTA -->
+  <section class="block" id="a-luta">
+    <div class="wrap">
+      <div class="block-head">
+        <span class="tag t-blue">■ Como funciona</span>
+        <h2>A luta</h2>
+      </div>
+      <div class="prose">
+        <p>Uma luta profissional de Muay Thai costuma ter <b>cinco rounds de três minutos</b>, com um a dois minutos de intervalo entre eles. Torneios amadores e algumas ligas internacionais usam formatos mais curtos — três rounds, por exemplo — e podem exigir proteções extras, como cotoveleiras.</p>
+        <p>Três juízes acompanham o combate de lados diferentes do ringue e pontuam cada round de forma independente, sem se influenciarem. Quem comanda o ringue é o <b>árbitro</b>: é ele quem inicia e para a luta, conta em caso de queda, separa o clinch quando ninguém age e adverte ou desconta pontos por faltas.</p>
+        <p>Uma particularidade do Muay Thai tradicional: os dois primeiros rounds costumam ser de "estudo", em que os lutadores se sentem e economizam energia. A intensidade e o peso na pontuação aumentam nos rounds três e quatro, que geralmente decidem a luta.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="ropes" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <!-- PONTUACAO -->
+  <section class="block" id="pontuacao">
+    <div class="wrap">
+      <div class="block-head">
+        <span class="tag t-gold">■ O que os juízes valorizam</span>
+        <h2>Pontuação</h2>
+        <p>O Muay Thai usa o sistema de "10 pontos obrigatórios": quem vence o round leva 10, e o outro recebe 9 ou menos, conforme a diferença. Uma queda costuma render um round de 10-8. Mas o que conta não é a quantidade de golpes — e sim o dano limpo e o controle.</p>
+      </div>
+      <p class="tag t-cream" style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px">A hierarquia clássica de valor dos golpes</p>
+      <div class="ladder">
+        <div class="rung"><span class="k">1º</span><div><h4>Chutes</h4><p>Especialmente o chute no tronco, que desequilibra e "quebra" a postura do oponente. É o golpe que mais pontua.</p></div></div>
+        <div class="rung"><span class="k">2º</span><div><h4>Joelhadas</h4><p>Armas do clinch e da média distância, sinal de domínio no corpo a corpo.</p></div></div>
+        <div class="rung"><span class="k">3º</span><div><h4>Cotoveladas</h4><p>Curtas e perigosas; pontuam bem quando causam dano visível ou cortes.</p></div></div>
+        <div class="rung"><span class="k">4º</span><div><h4>Socos</h4><p>Valem, mas historicamente pontuam menos que as demais armas no Muay Thai tradicional.</p></div></div>
+      </div>
+      <div class="prose" style="margin-top:20px">
+        <p>Além da arma usada, os juízes olham três coisas, em ordem de importância: <b>golpe limpo e efetivo</b> (que visivelmente afeta o oponente), <b>controle do ringue</b> (quem dita o ritmo e a distância) e <b>agressividade efetiva</b> (avançar com propósito e acertar de verdade). Equilíbrio importa: um golpe potente perde valor se, logo depois, você cai ou se desequilibra. Permanecer firme enquanto o oponente se atrapalha é sinal de domínio.</p>
+        <p class="note">Regras e critérios variam um pouco entre promoções e países. Ligas voltadas ao entretenimento (como formatos de três rounds) tendem a premiar mais a agressividade e a ação desde o primeiro round.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="ropes" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <!-- VITORIA -->
+  <section class="block" id="vitoria">
+    <div class="wrap">
+      <div class="block-head">
+        <span class="tag t-green">■ Os caminhos da vitória</span>
+        <h2>Como se vence</h2>
+      </div>
+      <div class="grid">
+        <div class="card"><h3>Nocaute</h3><p class="thai">KO</p><p>O oponente vai ao chão e não consegue voltar antes de o árbitro contar até dez.</p></div>
+        <div class="card"><h3>Nocaute técnico</h3><p class="thai">TKO</p><p>O árbitro (ou o médico) encerra a luta porque um lutador não tem mais condições de se defender, ou por corte grave. O córner também pode "jogar a toalha".</p></div>
+        <div class="card"><h3>Decisão</h3><p class="thai">por pontos</p><p>Se a luta vai até o fim, vencem as súmulas dos juízes. Pode ser unânime, majoritária ou dividida.</p></div>
+        <div class="card"><h3>Desqualificação</h3><p class="thai">DQ</p><p>Faltas graves ou repetidas, ou interferência do córner, tiram o lutador da luta.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ropes" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <!-- FALTAS -->
+  <section class="block" id="faltas">
+    <div class="wrap">
+      <div class="block-head">
+        <span class="tag t-red">■ O que não é permitido</span>
+        <h2>Faltas</h2>
+        <p>Muay Thai é quase "tudo liberado" em pé — mas há linhas que não se cruzam. Estas ações são proibidas na maioria das regras:</p>
+      </div>
+      <div class="fouls">
+        <div class="foul"><h4>Cabeçada</h4><p>Usar a cabeça como arma para golpear o oponente.</p></div>
+        <div class="foul"><h4>Morder</h4><p>Morder qualquer parte do oponente — falta grave, geralmente com desqualificação.</p></div>
+        <div class="foul"><h4>Dedo no olho</h4><p>Enfiar o dedo ou mirar os olhos do adversário.</p></div>
+        <div class="foul"><h4>Cuspir</h4><p>Cuspir no oponente, ou qualquer conduta desrespeitosa.</p></div>
+        <div class="foul"><h4>Puxar o cabelo</h4><p>Agarrar ou puxar o cabelo para controlar ou golpear.</p></div>
+        <div class="foul"><h4>Golpe na virilha</h4><p>Atingir a região pélvica. O atingido tem direito a um tempo para se recuperar.</p></div>
+        <div class="foul"><h4>Nuca e coluna</h4><p>Golpear a parte de trás da cabeça, o pescoço ou a coluna.</p></div>
+        <div class="foul"><h4>Garganta</h4><p>Ataques diretos à garganta do oponente.</p></div>
+        <div class="foul"><h4>Projeções de judô</h4><p>Quedas de quadril ou ombro e chaves de braço. Varreduras com a perna, essas sim, são permitidas.</p></div>
+        <div class="foul"><h4>Golpear caído</h4><p>Atingir o oponente que já está no chão ou tocando a lona.</p></div>
+        <div class="foul"><h4>Segurar as cordas</h4><p>Usar as cordas para atacar, defender ou se apoiar.</p></div>
+        <div class="foul"><h4>Dar as costas</h4><p>Virar as costas e fugir costuma render contagem de oito ou advertência.</p></div>
+      </div>
+      <div class="penalty">
+        <p><b>Como é punido:</b> depende da gravidade. Em geral, a primeira falta rende uma <b>advertência verbal</b>; a reincidência leva a <b>desconto de pontos</b>; faltas graves ou repetidas terminam em <b>desqualificação</b>. Costuma-se dizer que três faltas desclassificam — mas o árbitro tem a palavra final, e a desqualificação imediata é rara, reservada às infrações mais sérias.</p>
+      </div>
+      <p class="note">Golpe na virilha normalmente não é considerado infração intencional quando acidental — mas não pontua, e é de bom-tom o lutador se desculpar tocando as luvas. Detalhes variam por promoção.</p>
+    </div>
+  </section>
+
+  <div class="ropes" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <!-- ETIQUETA -->
+  <section class="block" id="etiqueta">
+    <div class="wrap">
+      <div class="block-head">
+        <span class="tag t-blue">■ Fora e dentro do tatame</span>
+        <h2>Etiqueta</h2>
+        <p>No Muay Thai, o respeito é o alicerce — começa no instante em que você entra na academia. Muito disso vem da cultura tailandesa, onde a cabeça é a parte mais sagrada do corpo e os pés, a mais baixa: por isso não se aponta o pé para pessoas ou objetos de respeito, nem se passa por cima de alguém sentado.</p>
+      </div>
+      <div class="etq">
+        <div class="col">
+          <h3>Com o mestre</h3>
+          <p class="sub">O kru</p>
+          <ul>
+            <li>Seu professor é o <b>kru</b> (ครู) — não só um treinador, mas um mentor. Trate-o com a deferência de quem se dirige a um mestre.</li>
+            <li>Cumprimente com o <b>wai</b> (palmas unidas e leve reverência) ao chegar e ao sair. É gratidão, não formalidade vazia.</li>
+            <li>Títulos crescem com a hierarquia: <b>kru</b> para o professor, <b>ajarn</b> (ou "arjan") para o mestre mais graduado. Em ambientes tailandeses, "pi" indica alguém mais velho ou experiente.</li>
+            <li>Ouça e <b>não interrompa</b> quando o kru fala. Fale menos, escute mais — é o caminho mais rápido de ganhar seu lugar.</li>
+            <li>Siga a correção sem discutir na hora. Dúvidas ficam para o momento certo, com humildade.</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h3>Com os colegas</h3>
+          <p class="sub">Os parceiros de treino</p>
+          <ul>
+            <li>Sparring é <b>aprendizado, não briga</b>. Vá leve, técnico e controlado, a menos que combinem o contrário. Quem tenta nocautear o parceiro vira um risco — e logo ninguém quer treinar com ele.</li>
+            <li>Respeite os mais graduados e os alunos antigos, mesmo que não estejam ensinando. Observe como se movem e se portam.</li>
+            <li>Ajude quem está começando. O tatame é uma irmandade: hoje você ensina, amanhã aprende.</li>
+            <li>Cuide do <b>equipamento</b>: guarde luvas e aparadores no lugar, não deixe material suado pelo chão e não pegue o que é do outro sem pedir.</li>
+            <li>Nada de humilhar ou "castigar" um parceiro mais fraco — mesmo quando algo é tecnicamente permitido.</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h3>Na academia</h3>
+          <p class="sub">O espaço de treino</p>
+          <ul>
+            <li>Muitas academias pedem que se <b>tire o calçado</b> antes de entrar no tatame ou no ringue. Observe o costume da sua.</li>
+            <li>Nunca <b>pise nas cordas</b> nem se sente sobre elas: o ringue é um espaço respeitado. Entra-se por entre as cordas, com cuidado.</li>
+            <li>Higiene é respeito ao próximo: gear limpo, unhas curtas, corpo e roupa asseados. Não treine visivelmente indisposto.</li>
+            <li>Pontualidade conta. Chegar no horário e no aquecimento mostra seriedade.</li>
+            <li>Converse pouco durante a aula; deixe o social para os intervalos ou o fim do treino.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ropes" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <!-- DIA DE TROCA -->
+  <section class="block" id="dia-de-troca">
+    <div class="wrap">
+      <div class="block-head">
+        <span class="tag t-gold">■ Graduação e tradição</span>
+        <h2>O dia de troca</h2>
+        <p>Vale um esclarecimento honesto: na Tailândia, o Muay Thai tradicionalmente <b>não tem faixas nem graduações</b> — o valor de um lutador se mede no ringue. O sistema de graus por cor (os "khan", marcados na braçadeira prajied) é uma adaptação mais moderna, adotada por federações e academias fora da Tailândia — inclusive no Brasil — para organizar o aprendizado. Se a sua academia usa esse sistema, o dia de troca é uma cerimônia importante.</p>
+      </div>
+
+      <div class="prose">
+        <p>O <b>prajied</b> (a braçadeira) tem origem afetiva: tradicionalmente era feito de um pedaço de tecido da mãe do lutador, entregue como bênção e proteção antes do combate. Receber o seu prajied, ou trocar de cor, é entrar mais fundo nessa herança — por isso o dia pede postura à altura.</p>
+      </div>
+
+      <p class="tag t-cream" style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin:22px 0 12px">Como se portar no dia</p>
+      <div class="steps">
+        <div class="step"><span class="n">01</span><div><h4>Chegue preparado e apresentável</h4><p>Gear limpo, pontualidade, corpo pronto. Trate o exame como uma ocasião especial, porque é.</p></div></div>
+        <div class="step"><span class="n">02</span><div><h4>Honre o wai kru</h4><p>Muitas trocas incluem o wai kru ram muay — o ritual de reverência ao mestre e à arte. Execute-o com atenção, não como formalidade.</p></div></div>
+        <div class="step"><span class="n">03</span><div><h4>Lembre das três reverências</h4><p>No wai kru, as três reverências honram, nesta ordem, a <b>família</b>, o <b>mestre</b> e a <b>academia</b> — os que realmente cuidam de você na jornada.</p></div></div>
+        <div class="step"><span class="n">04</span><div><h4>Receba a graduação com humildade</h4><p>A braçadeira ou o novo grau se recebe com gratidão, não com vaidade. O mongkol e o prajied nunca tocam o chão — é considerado azar e desrespeito.</p></div></div>
+        <div class="step"><span class="n">05</span><div><h4>Represente o que a cor significa</h4><p>Graduar não é só passar de nível: é assumir o compromisso de treinar, ajudar os mais novos e carregar a tradição com respeito.</p></div></div>
+      </div>
+
+      <div class="callout">
+        <p><b>"Wai khru, kao khru"</b> — respeite o mestre, torne-se o mestre. A ideia por trás da graduação não é vencer o colega do lado, e sim honrar quem te ensinou e um dia poder ensinar também.</p>
+      </div>
+
+      <p class="note">Os nomes, cores e a quantidade de graus variam entre federações e academias — algumas usam braçadeiras, outras cordões ou shorts de cores diferentes. Confirme sempre o sistema e o ritual específicos com o seu kru.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Muay Thai em Movimento</b> · <a href="muaythai-em-movimento.html">dicionário de golpes</a> · <a href="aquecimento-condicionamento.html">aquecimento e condicionamento</a> · <a href="treino-funcional.html">treino funcional</a> · regras e etiqueta</p>
+    <p>Conteúdo educativo. Regras variam por promoção e país — confirme sempre com seu kru ou a federação.</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aquecimento e Condicionamento — Muay Thai em Movimento</title>
+<meta name="description" content="Aquecimento e condicionamento físico para lutadores de Muay Thai, demonstrados em animação: mobilidade, condicionamento metabólico e trabalho específico de luta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#170a0e;
+    --panel:#241119;
+    --panel-2:#2c1620;
+    --ink:#f4e9dc;
+    --ink-dim:#c9b6a6;
+    --ink-faint:#8f7a6f;
+    --gold:#e8b54a;
+    --red:#e23b2e;
+    --blue:#5b90cc;
+    --line:rgba(244,233,220,.12);
+    --rope:rgba(244,233,220,.22);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:'Archivo',system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--gold);color:#1c0d11}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+
+  .ropes{max-width:1060px;margin:0 auto;padding:26px 20px;display:grid;gap:9px}
+  .ropes i{display:block;height:2px;background:linear-gradient(90deg,transparent,var(--rope) 12%,var(--rope) 88%,transparent);border-radius:2px}
+
+  header{padding:48px 0 10px}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;margin-bottom:14px}
+  h1{font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(40px,7.5vw,74px);line-height:.95;text-transform:uppercase}
+  h1 .strike{color:var(--red)}
+  header p.lead{margin-top:16px;color:var(--ink-dim);font-size:17px;max-width:56ch}
+  .page-link{
+    display:inline-block;margin-top:18px;
+    font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.06em;
+    color:var(--gold);text-decoration:none;border:1px solid var(--line);
+    padding:9px 16px;border-radius:999px;transition:all .18s ease;
+  }
+  .page-link:hover{border-color:var(--gold);background:rgba(232,181,74,.08)}
+
+  nav.chips{position:sticky;top:0;z-index:50;background:rgba(23,10,14,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav.chips .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+  nav.chips .wrap::-webkit-scrollbar{display:none}
+  .chip{
+    white-space:nowrap;font-family:'Archivo',sans-serif;font-weight:600;font-size:13px;letter-spacing:.05em;text-transform:uppercase;
+    color:var(--ink-dim);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 15px;transition:all .18s ease;
+  }
+  .chip:hover{color:var(--ink);border-color:var(--ink-faint)}
+  .chip[data-c="aq"]:hover{border-color:var(--blue)}
+  .chip[data-c="fo"]:hover{border-color:var(--red)}
+  .chip[data-c="ex"]:hover{border-color:var(--gold)}
+
+  section.block{padding:36px 0 6px}
+  .block-head{margin-bottom:22px}
+  .block-head .tag{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+  .block-head h2{font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(28px,5vw,42px);text-transform:uppercase;margin-top:6px}
+  .block-head p{color:var(--ink-dim);max-width:62ch;margin-top:8px}
+  .t-blue{color:var(--blue)} .t-red{color:var(--red)} .t-gold{color:var(--gold)} .t-cream{color:var(--ink-dim)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .stage{
+    background:linear-gradient(180deg,var(--panel-2),var(--panel));border-bottom:1px solid var(--line);
+    display:flex;justify-content:center;align-items:flex-end;padding:8px 0 0;position:relative;
+  }
+  .stage svg{width:210px;max-width:88%;height:auto;display:block}
+  .stage .replay{
+    position:absolute;right:10px;top:10px;appearance:none;border:1px solid var(--line);
+    background:rgba(23,10,14,.55);color:var(--ink-dim);border-radius:8px;
+    font-family:'IBM Plex Mono',monospace;font-size:11px;padding:4px 9px;cursor:pointer;
+  }
+  .stage .replay:hover{color:var(--ink);border-color:var(--ink-faint)}
+  .info{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .info h3{font-family:'Anton',sans-serif;font-weight:400;font-size:23px;text-transform:uppercase;letter-spacing:.02em}
+  .why{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--gold)}
+  .desc{color:var(--ink-dim);font-size:14.5px}
+  .rx{
+    margin-top:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center;
+    font-family:'IBM Plex Mono',monospace;font-size:12px;padding-top:10px;border-top:1px dashed var(--line);
+  }
+  .rx span{border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--ink);background:rgba(244,233,220,.05)}
+  .dica{
+    margin-top:10px;font-size:13.5px;color:var(--ink-dim);
+    background:rgba(232,181,74,.07);border-left:3px solid var(--gold);
+    padding:8px 12px;border-radius:0 8px 8px 0;
+  }
+  .dica b{color:var(--gold);font-weight:600}
+
+  /* sessão exemplo */
+  .session{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px 26px 10px;margin-top:8px}
+  .round{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:baseline;padding:14px 0;border-bottom:1px dashed var(--line)}
+  .round:last-child{border-bottom:0}
+  .round .n{font-family:'Anton',sans-serif;font-size:24px;color:var(--gold)}
+  .round h4{font-size:15.5px;font-weight:600}
+  .round p{color:var(--ink-dim);font-size:13.5px;margin-top:2px}
+  .round .time{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--ink-faint);white-space:nowrap}
+  .session-note{color:var(--ink-faint);font-size:13px;margin-top:14px;max-width:70ch}
+
+  footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 44px;color:var(--ink-faint);font-size:13px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+  footer b{color:var(--ink-dim);font-weight:600}
+  footer a{color:var(--gold);text-decoration:none}
+
+  @media (max-width:760px){
+    .round{grid-template-columns:44px 1fr}
+    .round .time{grid-column:2}
+  }
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Muay Thai · Preparação física</p>
+    <h1>Aquecimento e <span class="strike">condicionamento</span></h1>
+    <p class="lead">O motor do lutador: preparar o corpo para o treino e construir o gás que sustenta os rounds. Aqui é resistência, ritmo e fôlego — a força e os padrões de movimento ficam no treino funcional. Cada exercício demonstrado em animação.</p>
+    <a class="page-link" href="muaythai-em-movimento.html">← Dicionário de golpes</a>
+    <a class="page-link" href="treino-funcional.html" style="margin-left:8px">Treino funcional →</a>
+  </div>
+</header>
+
+<div class="ropes" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<nav class="chips" aria-label="Categorias">
+  <div class="wrap">
+    <a class="chip" data-c="aq" href="#aquecimento">Aquecimento</a>
+    <a class="chip" data-c="ex" href="#explosao">Condicionamento</a>
+    <a class="chip" href="#especifico">Específico</a>
+    <a class="chip" href="#sessao">Sessão exemplo</a>
+  </div>
+</nav>
+
+<main>
+  <section class="block" id="aquecimento">
+    <div class="wrap">
+      <div class="block-head">
+        <span class="tag t-blue">■ Fase 1 · Elevar a temperatura</span>
+        <h2>Aquecimento</h2>
+        <p>Nos campos tailandeses, o treino começa sempre igual: corrida e corda. O objetivo é preparar articulações, elevar a frequência cardíaca e acordar a coordenação antes de qualquer golpe.</p>
+      </div>
+      <div class="grid" data-cards="aquecimento"></div>
+    </div>
+  </section>
+
+  <section class="block" id="explosao">
+    <div class="wrap">
+      <div class="block-head">
+        <span class="tag t-gold">■ Fase 2 · O gás do lutador</span>
+        <h2>Condicionamento metabólico</h2>
+        <p>É aqui que se constrói o fôlego que aguenta os últimos rounds. Exercícios de corpo inteiro e alta intensidade ensinam o coração e os músculos a trabalharem sob fadiga — do mesmo jeito que na luta, quando o cansaço chega e a técnica precisa continuar.</p>
+      </div>
+      <div class="grid" data-cards="explosao"></div>
+    </div>
+  </section>
+
+  <section class="block" id="especifico">
+    <div class="wrap">
+      <div class="block-head">
+        <span class="tag t-red">■ Fase 3 · A luta em si</span>
+        <h2>Condicionamento específico</h2>
+        <p>Nenhuma esteira substitui o gesto da luta. Fazer os próprios golpes em rounds cronometrados é o condicionamento mais fiel ao Muay Thai: você treina o fôlego e a técnica ao mesmo tempo.</p>
+      </div>
+      <div class="grid" data-cards="especifico"></div>
+    </div>
+  </section>
+
+  <div class="ropes" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <section class="block" id="sessao">
+    <div class="wrap">
+      <div class="block-head">
+        <span class="tag t-gold">■ Estrutura clássica de um campo tailandês</span>
+        <h2>Sessão exemplo — 90 min</h2>
+        <p>Uma sessão inspirada na rotina dos camps da Tailândia, adaptada para quem treina em academia. Use como referência de estrutura, não como regra.</p>
+      </div>
+      <div class="session">
+        <div class="round"><span class="n">01</span><div><h4>Corrida leve ou pular corda</h4><p>Ritmo confortável, respiração pelo nariz. É o "bom dia" do corpo.</p></div><span class="time">15 min</span></div>
+        <div class="round"><span class="n">02</span><div><h4>Mobilidade e alongamento dinâmico</h4><p>Quadril, tornozelos, ombros e pescoço — as articulações que a luta mais exige.</p></div><span class="time">10 min</span></div>
+        <div class="round"><span class="n">03</span><div><h4>Shadow boxing</h4><p>Técnica limpa, visualizando um oponente. Últimos 30s de cada round em ritmo forte.</p></div><span class="time">3 rounds × 3 min</span></div>
+        <div class="round"><span class="n">04</span><div><h4>Trabalho no saco pesado</h4><p>Combinações completas: mãos, chutes, joelhos. Volume com técnica, não força bruta.</p></div><span class="time">4 rounds × 3 min</span></div>
+        <div class="round"><span class="n">05</span><div><h4>Força e explosão em circuito</h4><p>Agachamento, flexão, afundo, burpee e salto — 40s de trabalho, 20s de descanso.</p></div><span class="time">3 voltas</span></div>
+        <div class="round"><span class="n">06</span><div><h4>Core</h4><p>Abdominais, prancha e escalador em sequência, com pouca pausa.</p></div><span class="time">10 min</span></div>
+        <div class="round"><span class="n">07</span><div><h4>Alongamento e volta à calma</h4><p>Respiração longa, alongamento estático. É onde o corpo começa a recuperar.</p></div><span class="time">10 min</span></div>
+        <p class="session-note">Descanso entre rounds: 60 segundos. O bloco de força e padrões de movimento está no <a href="treino-funcional.html">treino funcional</a> — e, se você faz os dois no mesmo dia, treine a força <b>depois</b> da parte técnica, nunca antes. Adapte cargas e volumes com seu kru ou um profissional de educação física.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Muay Thai em Movimento</b> · <a href="muaythai-em-movimento.html">dicionário de golpes</a> · aquecimento e condicionamento · <a href="treino-funcional.html">treino funcional</a> · <a href="regras-e-faltas.html">regras e etiqueta</a></p>
+    <p>As animações são ilustrativas — pratique sempre com acompanhamento profissional.</p>
+  </div>
+</footer>
+
+<script>
+/* ══════════════════════════════════════════════════════════
+   MOTOR DE ANIMAÇÃO — mesmo boneco articulado do dicionário,
+   agora com poses-base múltiplas (guarda, em pé, prancha, solo)
+══════════════════════════════════════════════════════════ */
+const L = { torso:55, neck:8, headR:12, ua:28, fa:26, th:38, sh:38, foot:12 };
+const HIP = { x:88, y:152 };
+const GROUND_Y = 228;
+
+const BASES = {
+  GUARD: { hx:0,hy:0, torso:-78, faU:85, faL:-65, baU:105, baL:-75, flU:70, flL:82, blU:110, blL:98 },
+  STAND: { hx:0,hy:0, torso:-88, faU:95, faL:92, baU:98, baL:95, flU:80, flL:85, blU:100, blL:95 },
+  PLANK: { hx:0,hy:30, torso:-8, faU:85, faL:88, baU:80, baL:84, flU:143, flL:148, blU:147, blL:143 },
+  FLOOR: { hx:0,hy:70, torso:178, faU:-20, faL:-10, baU:-15, baL:-5, flU:-65, flL:105, blU:-58, blL:100 }
+};
+
+const rad = a => a*Math.PI/180;
+const pt = (o,len,ang) => [ o[0]+len*Math.cos(rad(ang)), o[1]+len*Math.sin(rad(ang)) ];
+const EASE = { lin:t=>t, in:t=>t*t, out:t=>1-(1-t)*(1-t), io:t=>t*t*(3-2*t) };
+
+function makeFighter(svg, glove){
+  const NS='http://www.w3.org/2000/svg';
+  const mk=(tag,attrs)=>{const el=document.createElementNS(NS,tag);for(const k in attrs)el.setAttribute(k,attrs[k]);svg.appendChild(el);return el;};
+  mk('line',{x1:16,y1:GROUND_Y,x2:214,y2:GROUND_Y,stroke:'rgba(244,233,220,.18)','stroke-width':2,'stroke-dasharray':'2 6','stroke-linecap':'round'});
+  const backStyle={stroke:'#7d6a60','stroke-width':5,'stroke-linecap':'round',fill:'none'};
+  const frontStyle={stroke:'#f4e9dc','stroke-width':5.5,'stroke-linecap':'round',fill:'none'};
+  const el={
+    bLeg:mk('polyline',backStyle), bArm:mk('polyline',backStyle),
+    bGlove:mk('circle',{r:5.5,fill:'#9a4038'}),
+    torso:mk('line',{...frontStyle,'stroke-width':6}),
+    head:mk('circle',{r:L.headR,fill:'#f4e9dc'}),
+    fLeg:mk('polyline',frontStyle), fArm:mk('polyline',frontStyle),
+    fGlove:mk('circle',{r:6,fill:glove})
+  };
+  function setPose(p){
+    const hip=[HIP.x+p.hx,HIP.y+p.hy];
+    const sh=pt(hip,L.torso,p.torso);
+    const headC=pt(sh,L.neck+L.headR,p.torso);
+    const eF=pt(sh,L.ua,p.faU), wF=pt(eF,L.fa,p.faL);
+    const eB=pt(sh,L.ua,p.baU), wB=pt(eB,L.fa,p.baL);
+    const kF=pt(hip,L.th,p.flU), fF=pt(kF,L.sh,p.flL);
+    const kB=pt(hip,L.th,p.blU), fB=pt(kB,L.sh,p.blL);
+    const toe=(f,k)=>pt(f,L.foot,f[0]>=k[0]?8:-172);
+    const line=a=>a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+    el.torso.setAttribute('x1',hip[0]);el.torso.setAttribute('y1',hip[1]);
+    el.torso.setAttribute('x2',sh[0]);el.torso.setAttribute('y2',sh[1]);
+    el.head.setAttribute('cx',headC[0]);el.head.setAttribute('cy',headC[1]);
+    el.fArm.setAttribute('points',line([sh,eF,wF]));
+    el.bArm.setAttribute('points',line([sh,eB,wB]));
+    el.fLeg.setAttribute('points',line([hip,kF,fF,toe(fF,kF)]));
+    el.bLeg.setAttribute('points',line([hip,kB,fB,toe(fB,kB)]));
+    el.fGlove.setAttribute('cx',wF[0]);el.fGlove.setAttribute('cy',wF[1]);
+    el.bGlove.setAttribute('cx',wB[0]);el.bGlove.setAttribute('cy',wB[1]);
+  }
+  return { setPose };
+}
+
+/* poses parciais de golpes (base GUARD) reutilizadas no trabalho específico */
+const P = {
+  jabExt:{faU:-4,faL:2,torso:-72,hx:7},
+  crossExt:{baU:-4,baL:2,torso:-66,hx:11},
+  hookWind:{faU:55,faL:-35,torso:-88,hx:-3},
+  hookHit:{faU:-8,faL:18,torso:-64,hx:8},
+  teepCh:{flU:-35,flL:60,torso:-88},
+  teepHit:{flU:-6,flL:4,torso:-96,hx:-3,faU:120,faL:-45,baU:130,baL:-60},
+  lowCh:{blU:60,blL:70,torso:-92,hx:2,baU:120,baL:-100},
+  midHit:{blU:-8,blL:0,torso:-112,hx:5,baU:140,baL:-120},
+  kneeB:{blU:-18,blL:80,hx:9,torso:-84,faU:25,faL:35,baU:30,baL:45},
+  kneeF:{flU:-18,flL:80,hx:9,torso:-84,faU:25,faL:35,baU:30,baL:45},
+  lean:{torso:-106,hy:3,hx:-6}
+};
+/* poses de exercícios */
+const X = {
+  squat:{hy:24,flU:28,flL:100,blU:152,blL:78,faU:-5,faL:0,baU:0,baL:5,torso:-80},
+  jumpUp:{hy:-26,flU:85,flL:88,blU:95,blL:92,faU:-100,faL:-95,baU:-80,baL:-85,torso:-90},
+  lunge:{hy:22,flU:12,flL:88,blU:150,blL:118,faU:95,faL:92,baU:98,baL:95,torso:-84},
+  armsUp:{faU:-95,faL:-92,baU:-85,baL:-88},
+  pushDown:{hy:40,faU:118,faL:48,baU:112,baL:44,flU:152,flL:152,blU:156,blL:148},
+  climbF:{flU:60,flL:120},
+  climbB:{blU:62,blL:122},
+  crunchUp:{torso:150,faU:-35,faL:-20,baU:-30,baL:-15},
+  kneesF:{flU:-12,flL:85,hy:-4,faU:60,faL:70,baU:135,baL:120},
+  kneesB:{blU:-12,blL:85,hy:-4,faU:135,faL:120,baU:60,baL:70},
+  ropeA:{hy:-7,faL:45,baL:140,faU:100,baU:95},
+  ropeB:{hy:0,faL:110,baL:60,faU:100,baU:95}
+};
+
+/* animações: { base, steps:[{p, d, e, hold}] } */
+const ANIMS = {
+  rope:{base:'STAND',steps:[ {p:X.ropeA,d:170,e:'io'}, {p:X.ropeB,d:170,e:'io'} ]},
+  highknees:{base:'STAND',steps:[ {p:X.kneesF,d:200,e:'io'}, {p:{},d:110,e:'io'}, {p:X.kneesB,d:200,e:'io'}, {p:{},d:110,e:'io'} ]},
+  jack:{base:'STAND',steps:[ {p:{...X.armsUp,hy:-8,flU:60,blU:120},d:230,e:'io'}, {p:{},d:230,e:'io'} ]},
+  squat:{base:'STAND',steps:[ {p:{},d:260}, {p:X.squat,d:420,e:'io',hold:200}, {p:{},d:380,e:'io',hold:340} ]},
+  pushup:{base:'PLANK',steps:[ {p:{},d:300}, {p:X.pushDown,d:420,e:'io',hold:160}, {p:{},d:400,e:'io',hold:320} ]},
+  lunge:{base:'STAND',steps:[ {p:{},d:280}, {p:X.lunge,d:400,e:'io',hold:220}, {p:{},d:380,e:'io',hold:340} ]},
+  burpee:{base:'STAND',steps:[
+    {p:{},d:300},
+    {p:X.squat,d:240,e:'io'},
+    {p:{...BASES.PLANK},d:260,e:'io',hold:120},
+    {p:X.squat,d:260,e:'io'},
+    {p:X.jumpUp,d:220,e:'out'},
+    {p:{},d:240,e:'in',hold:420}
+  ]},
+  jumpsquat:{base:'STAND',steps:[
+    {p:{},d:280},
+    {p:X.squat,d:260,e:'io'},
+    {p:X.jumpUp,d:200,e:'out'},
+    {p:X.squat,d:240,e:'in'},
+    {p:{},d:260,e:'io',hold:380}
+  ]},
+  sprawl:{base:'STAND',steps:[
+    {p:{},d:300},
+    {p:{...BASES.PLANK},d:240,e:'out',hold:180},
+    {p:X.squat,d:240,e:'io'},
+    {p:{},d:220,e:'io',hold:420}
+  ]},
+  plank:{base:'PLANK',steps:[ {p:{hy:31},d:800,e:'io'}, {p:{},d:800,e:'io'} ]},
+  crunch:{base:'FLOOR',steps:[ {p:{},d:300}, {p:X.crunchUp,d:360,e:'io',hold:180}, {p:{},d:360,e:'io',hold:300} ]},
+  climber:{base:'PLANK',steps:[ {p:X.climbF,d:200,e:'io'}, {p:{},d:120,e:'io'}, {p:X.climbB,d:200,e:'io'}, {p:{},d:120,e:'io'} ]},
+  shadow:{base:'GUARD',steps:[
+    {p:{},d:320},
+    {p:P.jabExt,d:110,e:'out'}, {p:{hx:3},d:150,e:'io'},
+    {p:P.crossExt,d:120,e:'out'}, {p:{hx:2},d:150,e:'io'},
+    {p:P.hookWind,d:130,e:'io'}, {p:P.hookHit,d:110,e:'out'}, {p:{},d:180,e:'io'},
+    {p:P.lean,d:150,e:'out'}, {p:{},d:170,e:'io'},
+    {p:P.kneeB,d:150,e:'out'},
+    {p:{},d:280,e:'io',hold:600}
+  ]},
+  bagwork:{base:'GUARD',steps:[
+    {p:{},d:320},
+    {p:P.jabExt,d:110,e:'out'}, {p:{hx:3},d:150,e:'io'},
+    {p:P.crossExt,d:120,e:'out'}, {p:{hx:2},d:160,e:'io'},
+    {p:P.lowCh,d:130,e:'io'}, {p:P.midHit,d:120,e:'out'},
+    {p:{},d:300,e:'io',hold:620}
+  ]},
+  knees:{base:'GUARD',steps:[
+    {p:{},d:280},
+    {p:P.kneeB,d:150,e:'out'}, {p:{},d:200,e:'io'},
+    {p:P.kneeF,d:150,e:'out'}, {p:{},d:220,e:'io',hold:420}
+  ]},
+  teeps:{base:'GUARD',steps:[
+    {p:{},d:280},
+    {p:P.teepCh,d:140,e:'io'}, {p:P.teepHit,d:110,e:'out'}, {p:P.teepCh,d:120,e:'io'},
+    {p:{},d:220,e:'io',hold:460}
+  ]}
+};
+
+const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const active = new Set();
+let lastT = performance.now();
+
+function makeRunner(svg, animName, glove){
+  const fighter = makeFighter(svg, glove);
+  const anim = ANIMS[animName] || ANIMS.shadow;
+  const base = BASES[anim.base] || BASES.GUARD;
+  const steps = anim.steps;
+  const state = {
+    i:0, t:0, holding:false, base,
+    from:{...base}, to:{...base, ...steps[0].p},
+    fighter, steps,
+    restart(){ this.i=0; this.t=0; this.holding=false; this.from={...this.base}; this.to={...this.base,...this.steps[0].p}; }
+  };
+  if (REDUCED){
+    let peak = {...base};
+    for (const s of steps){ if (Object.keys(s.p).length > 1) peak = {...base, ...s.p}; }
+    fighter.setPose(peak);
+    return {state, static:true};
+  }
+  fighter.setPose(base);
+  return {state, static:false};
+}
+
+function advance(s){
+  s.from = {...s.to};
+  s.i = (s.i + 1) % s.steps.length;
+  s.to = {...s.base, ...s.steps[s.i].p};
+  s.t = 0; s.holding = false;
+}
+function tick(now){
+  const dt = Math.min(now - lastT, 60);
+  lastT = now;
+  for (const r of active){
+    const s = r.state;
+    const step = s.steps[s.i];
+    s.t += dt;
+    if (!s.holding){
+      const k = Math.min(s.t / step.d, 1);
+      const ek = EASE[step.e || 'lin'](k);
+      const pose = {};
+      for (const key in s.base) pose[key] = s.from[key] + (s.to[key]-s.from[key])*ek;
+      s.fighter.setPose(pose);
+      if (k >= 1){
+        if (step.hold){ s.holding = true; s.t = 0; }
+        else advance(s);
+      }
+    } else if (s.t >= step.hold){
+      advance(s);
+    }
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+/* ══════════════════════════════════════════════════════════
+   CONTEÚDO
+══════════════════════════════════════════════════════════ */
+const EXERCISES = {
+aquecimento: [
+  { nome:'Pular corda', anim:'rope', glove:'#5b90cc',
+    why:'ritmo · panturrilha · jogo de pés',
+    desc:'O exercício mais tradicional do Muay Thai. Constrói a resistência das panturrilhas para você ficar na ponta dos pés e desenvolve o ritmo que depois aparece na movimentação de luta.',
+    rx:['10–15 min','ritmo constante'],
+    dica:'Salte <b>baixo</b>, só o suficiente para a corda passar. Cotovelos perto do corpo — quem gira é o punho.' },
+  { nome:'Corrida estacionária', anim:'highknees', glove:'#5b90cc',
+    why:'cardio · elevação de joelho',
+    desc:'Corrida no lugar elevando bem os joelhos. Além de aquecer, ensaia o padrão de movimento da joelhada e do check.',
+    rx:['3 × 45s','15s de pausa'],
+    dica:'Pense em <b>subir o joelho</b>, não em bater o pé no chão. Tronco ereto.' },
+  { nome:'Polichinelo', anim:'jack', glove:'#5b90cc',
+    why:'mobilidade de ombro · cardio leve',
+    desc:'Clássico de aquecimento geral: abre e fecha braços e pernas em saltos curtos, ativando ombros e quadril ao mesmo tempo.',
+    rx:['3 × 30','ou 3 × 40s'],
+    dica:'Braços passam <b>acima da cabeça</b> por completo — é aí que o ombro aquece de verdade.' }
+],
+explosao: [
+  { nome:'Burpee', anim:'burpee', glove:'#e8b54a',
+    why:'explosão total · condicionamento',
+    desc:'Agachar, jogar as pernas para trás, voltar e saltar. O exercício que mais se parece com uma luta: corpo inteiro, do chão para o alto, sem pausa.',
+    rx:['3 × 10','ou 30s fortes'],
+    dica:'Qualidade primeiro: <b>salte de verdade</b> em cada repetição. Burpee lento e completo vale mais que rápido e pela metade.' },
+  { nome:'Agachamento com salto', anim:'jumpsquat', glove:'#e8b54a',
+    why:'potência de perna · impulsão',
+    desc:'Versão explosiva do agachamento: você desce controlando e sobe saltando. É a força rápida que aparece na joelhada saltando e na entrada de golpes.',
+    rx:['4 × 8','descanso completo'],
+    dica:'Aterrisse <b>macio</b>, absorvendo com o quadril, e já emende a próxima descida.' },
+  { nome:'Sprawl', anim:'sprawl', glove:'#e8b54a',
+    why:'reação · quadril rápido',
+    desc:'Jogar as pernas para trás e voltar à base de luta o mais rápido possível. Vem do wrestling, mas treina exatamente a velocidade de quadril que o Muay Thai exige.',
+    rx:['3 × 12','ou 40s por round'],
+    dica:'O importante é a <b>volta</b>: termine cada repetição pronto para lutar, com as mãos na guarda.' },
+  { nome:'Escalador', anim:'climber', glove:'#e8b54a',
+    why:'cardio · core dinâmico',
+    desc:'Na posição de prancha, os joelhos alternam em direção ao peito em ritmo forte. Eleva a frequência cardíaca rapidamente e ainda ensaia o padrão de elevação de joelho.',
+    rx:['3 × 30s','ritmo forte'],
+    dica:'O quadril fica <b>estável</b>: quem se move são as pernas, não as costas.' }
+],
+especifico: [
+  { nome:'Shadow boxing', anim:'shadow', glove:'#e23b2e',
+    why:'técnica · visualização',
+    desc:'Lutar contra um oponente imaginário, encadeando golpes, esquivas e joelhadas. É onde você lapida técnica sem impacto e constrói o seu estilo.',
+    rx:['3 rounds × 3 min'],
+    dica:'Visualize um oponente <b>de verdade</b>: esquive de golpes que ele lança, não apenas repita sequências.' },
+  { nome:'Trabalho no saco', anim:'bagwork', glove:'#e23b2e',
+    why:'potência · resistência de golpe',
+    desc:'O saco pesado é onde a técnica encontra a força. Combinações completas — mãos, chutes e joelhos — com o corpo inteiro por trás de cada impacto.',
+    rx:['4 rounds × 3 min'],
+    dica:'Não empurre o saco: <b>bata e volte à guarda</b>. O saco balançando pouco e "estalando" é sinal de golpe seco.' },
+  { nome:'Joelhadas alternadas', anim:'knees', glove:'#e23b2e',
+    why:'condicionamento de clinch',
+    desc:'Repetição contínua de joelhadas alternando as pernas, no saco ou no ar. É o exercício que constrói o fôlego específico do clinch, onde as lutas se decidem.',
+    rx:['3 × 20 joelhadas','ou 2 min contínuos'],
+    dica:'Quadril <b>para frente</b> em cada joelhada, ponta do pé de apoio no chão. Ritmo de pêndulo.' },
+  { nome:'Teeps em série', anim:'teeps', glove:'#e23b2e',
+    why:'equilíbrio · perna da frente',
+    desc:'Repetições de teep com a perna da frente, focando em recolher o joelho e voltar à base sem perder o equilíbrio. O jab de perna precisa ser automático.',
+    rx:['3 × 15 por perna'],
+    dica:'Recolha o joelho <b>antes</b> de descer o pé — teep que cai esticado é perna presa esperando acontecer.' }
+]
+};
+
+function svgStage(anim, label){
+  return `<div class="stage">
+    <svg data-fighter data-anim="${anim}" viewBox="0 0 230 250" role="img" aria-label="Animação demonstrando: ${label}"></svg>
+    <button class="replay" type="button" title="Reiniciar animação">↺ repetir</button>
+  </div>`;
+}
+for (const cat in EXERCISES){
+  const grid = document.querySelector(`[data-cards="${cat}"]`);
+  grid.innerHTML = EXERCISES[cat].map(x=>`
+    <article class="card" data-glove="${x.glove}">
+      ${svgStage(x.anim, x.nome)}
+      <div class="info">
+        <h3>${x.nome}</h3>
+        <p class="why">${x.why}</p>
+        <p class="desc">${x.desc}</p>
+        <p class="dica">${x.dica}</p>
+        <p class="rx">${x.rx.map(r=>`<span>${r}</span>`).join('')}</p>
+      </div>
+    </article>`).join('');
+}
+
+const observer = new IntersectionObserver(entries=>{
+  for (const en of entries){
+    const r = en.target.__runner;
+    if (!r || r.static) continue;
+    if (en.isIntersecting) active.add(r); else active.delete(r);
+  }
+},{ threshold:.15 });
+
+document.querySelectorAll('svg[data-fighter]').forEach(svg=>{
+  const card = svg.closest('.card');
+  const glove = card ? card.dataset.glove : '#e8b54a';
+  const runner = makeRunner(svg, svg.dataset.anim, glove);
+  svg.__runner = runner;
+  observer.observe(svg);
+});
+document.querySelectorAll('.replay').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const r = btn.parentElement.querySelector('svg').__runner;
+    if (r && !r.static) r.state.restart();
+  });
+});
+</script>
+</body>
+</html>

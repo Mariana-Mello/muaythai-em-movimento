@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muay Thai em Movimento — Dicionário Animado de Golpes</title>
+<meta name="description" content="Aprenda os termos do Muay Thai em português, com todos os golpes e combinações demonstrados em animação. Do básico ao avançado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#170a0e;
+    --panel:#241119;
+    --panel-2:#2c1620;
+    --ink:#f4e9dc;
+    --ink-dim:#c9b6a6;
+    --ink-faint:#8f7a6f;
+    --gold:#e8b54a;
+    --red:#e23b2e;
+    --blue:#5b90cc;
+    --line:rgba(244,233,220,.12);
+    --rope:rgba(244,233,220,.22);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Archivo',system-ui,sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--gold);color:#1c0d11}
+
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+
+  /* ── ring ropes divider ───────────────────── */
+  .ropes{max-width:1060px;margin:0 auto;padding:26px 20px;display:grid;gap:9px}
+  .ropes i{display:block;height:2px;background:linear-gradient(90deg,transparent,var(--rope) 12%,var(--rope) 88%,transparent);border-radius:2px}
+
+  /* ── hero ─────────────────────────────────── */
+  header{padding:52px 0 8px}
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.22em;
+    color:var(--gold);text-transform:uppercase;margin-bottom:14px;
+  }
+  h1{
+    font-family:'Anton',sans-serif;font-weight:400;
+    font-size:clamp(44px,8vw,84px);line-height:.95;
+    text-transform:uppercase;letter-spacing:.01em;
+  }
+  h1 .strike{color:var(--red)}
+  .hero p.lead{margin-top:18px;color:var(--ink-dim);font-size:17px;max-width:46ch}
+  .hero .thai-note{
+    margin-top:14px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--ink-faint);
+  }
+  .page-link{
+    display:inline-block;margin-top:18px;
+    font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.06em;
+    color:var(--gold);text-decoration:none;border:1px solid var(--line);
+    padding:9px 16px;border-radius:999px;transition:all .18s ease;
+  }
+  .page-link:hover{border-color:var(--gold);background:rgba(232,181,74,.08)}
+  footer a{color:var(--gold);text-decoration:none}
+  .hero-stage{
+    background:radial-gradient(120% 100% at 50% 100%, #33191f 0%, var(--panel) 55%, transparent 100%);
+    border:1px solid var(--line);border-radius:16px;
+    display:flex;align-items:flex-end;justify-content:center;
+    min-height:280px;position:relative;overflow:hidden;
+  }
+  .hero-stage .combo-label{
+    position:absolute;top:12px;left:14px;
+    font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;
+    color:var(--ink-faint);text-transform:uppercase;
+  }
+  .hero-stage svg{width:min(320px,80%);height:auto;display:block}
+
+  /* ── level tabs ───────────────────────────── */
+  nav.levels{
+    position:sticky;top:0;z-index:50;
+    background:rgba(23,10,14,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.levels .wrap{display:flex;gap:6px;padding-top:10px;padding-bottom:10px}
+  .tab{
+    flex:1;appearance:none;border:1px solid var(--line);background:transparent;color:var(--ink-dim);
+    font-family:'Archivo',sans-serif;font-weight:600;font-size:14px;letter-spacing:.04em;
+    padding:11px 8px;border-radius:10px;cursor:pointer;transition:all .18s ease;
+    text-transform:uppercase;
+  }
+  .tab small{display:block;font-family:'IBM Plex Mono',monospace;font-weight:400;font-size:10px;letter-spacing:.14em;margin-top:2px;color:var(--ink-faint);text-transform:none}
+  .tab[data-lvl="basico"].on{border-color:var(--blue);color:var(--ink);box-shadow:inset 0 -3px 0 var(--blue)}
+  .tab[data-lvl="intermediario"].on{border-color:var(--red);color:var(--ink);box-shadow:inset 0 -3px 0 var(--red)}
+  .tab[data-lvl="avancado"].on{border-color:var(--gold);color:var(--ink);box-shadow:inset 0 -3px 0 var(--gold)}
+  .tab:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+  /* ── sections ─────────────────────────────── */
+  section.level{display:none;padding:34px 0 8px}
+  section.level.on{display:block}
+  .level-head{margin-bottom:24px}
+  .level-head .corner{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;
+  }
+  #basico .corner{color:var(--blue)} #intermediario .corner{color:var(--red)} #avancado .corner{color:var(--gold)}
+  .level-head h2{font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(30px,5vw,44px);text-transform:uppercase;margin-top:6px}
+  .level-head p{color:var(--ink-dim);max-width:62ch;margin-top:8px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    display:flex;flex-direction:column;
+  }
+  .stage{
+    background:linear-gradient(180deg,var(--panel-2),var(--panel));
+    border-bottom:1px solid var(--line);
+    display:flex;justify-content:center;align-items:flex-end;
+    padding:8px 0 0;position:relative;
+  }
+  .stage svg{width:210px;max-width:88%;height:auto;display:block}
+  .stage .replay{
+    position:absolute;right:10px;top:10px;appearance:none;border:1px solid var(--line);
+    background:rgba(23,10,14,.55);color:var(--ink-dim);border-radius:8px;
+    font-family:'IBM Plex Mono',monospace;font-size:11px;padding:4px 9px;cursor:pointer;
+  }
+  .stage .replay:hover{color:var(--ink);border-color:var(--ink-faint)}
+  .info{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .info h3{
+    font-family:'Anton',sans-serif;font-weight:400;font-size:24px;text-transform:uppercase;letter-spacing:.02em;
+  }
+  .thai{
+    font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--gold);
+  }
+  .thai .script{color:var(--ink-dim);margin:0 6px}
+  .thai em{color:var(--ink-faint);font-style:italic}
+  .desc{color:var(--ink-dim);font-size:14.5px}
+  details{border-top:1px dashed var(--line);padding-top:10px;margin-top:auto}
+  summary{
+    cursor:pointer;font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim);
+    list-style:none;display:flex;align-items:center;gap:8px;
+  }
+  summary::before{content:"+";font-family:'IBM Plex Mono',monospace;color:var(--gold);font-size:15px}
+  details[open] summary::before{content:"–"}
+  summary:hover{color:var(--ink)}
+  details ol{margin:10px 0 4px 18px;color:var(--ink-dim);font-size:14px;display:grid;gap:5px}
+  .dica{
+    margin-top:10px;font-size:13.5px;color:var(--ink-dim);
+    background:rgba(232,181,74,.07);border-left:3px solid var(--gold);
+    padding:8px 12px;border-radius:0 8px 8px 0;
+  }
+  .dica b{color:var(--gold);font-weight:600}
+
+  /* ── combos ───────────────────────────────── */
+  .combos{margin-top:36px}
+  .combos h3.block-title{
+    font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(22px,4vw,30px);
+    text-transform:uppercase;margin-bottom:6px;
+  }
+  .combos p.block-sub{color:var(--ink-dim);margin-bottom:18px;max-width:60ch}
+  .combo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+  .combo-chain{
+    display:flex;flex-wrap:wrap;gap:6px;align-items:center;
+    font-family:'IBM Plex Mono',monospace;font-size:12px;
+  }
+  .combo-chain span{
+    border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--ink);
+    background:rgba(244,233,220,.05);
+  }
+  .combo-chain i{color:var(--ink-faint);font-style:normal}
+
+  /* ── glossary ─────────────────────────────── */
+  .gloss{padding:10px 0 30px}
+  .gloss h2{font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(26px,5vw,38px);text-transform:uppercase}
+  .gloss p.sub{color:var(--ink-dim);margin:8px 0 20px;max-width:60ch}
+  .gloss-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+  .gitem{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .gitem b{font-family:'IBM Plex Mono',monospace;font-size:13.5px;color:var(--gold);letter-spacing:.04em}
+  .gitem p{font-size:13.5px;color:var(--ink-dim);margin-top:4px}
+
+  footer{
+    border-top:1px solid var(--line);margin-top:40px;padding:26px 0 44px;
+    color:var(--ink-faint);font-size:13px;
+  }
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+  footer b{color:var(--ink-dim);font-weight:600}
+
+  @media (max-width:760px){
+    .hero{grid-template-columns:1fr}
+    .hero-stage{min-height:240px}
+    .tab{font-size:12.5px;padding:9px 4px}
+    .tab small{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hero">
+    <div>
+      <p class="eyebrow">Muay Thai · A arte das oito armas</p>
+      <h1>Golpes em <span class="strike">movimento</span></h1>
+      <p class="lead">Um dicionário animado para você aprender o nome de cada golpe do Muay Thai — em português, com o termo tailandês e o que ele significa. Escolha seu nível e veja cada movimento acontecer.</p>
+      <p class="thai-note">punhos · cotovelos · joelhos · canelas — as oito armas do nak muay</p>
+      <a class="page-link" href="aquecimento-condicionamento.html">Aquecimento e condicionamento →</a>
+      <a class="page-link" href="treino-funcional.html" style="margin-left:8px">Treino funcional →</a>
+      <a class="page-link" href="regras-e-faltas.html" style="margin-left:8px">Regras e etiqueta →</a>
+    </div>
+    <div class="hero-stage">
+      <span class="combo-label">demonstração · jab → direto → low kick</span>
+      <svg data-fighter data-anim="heroCombo" viewBox="0 0 230 250" role="img" aria-label="Boneco animado demonstrando a combinação jab, direto e low kick"></svg>
+    </div>
+  </div>
+</header>
+
+<div class="ropes" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<nav class="levels" aria-label="Níveis">
+  <div class="wrap">
+    <button class="tab on" data-lvl="basico">Básico<small>corner azul</small></button>
+    <button class="tab" data-lvl="intermediario">Intermediário<small>corner vermelho</small></button>
+    <button class="tab" data-lvl="avancado">Avançado<small>faixa de ouro</small></button>
+  </div>
+</nav>
+
+<main>
+  <section class="level on" id="basico">
+    <div class="wrap">
+      <div class="level-head">
+        <span class="corner">■ Nível 1 · Corner azul</span>
+        <h2>Fundamentos</h2>
+        <p>Tudo começa aqui: a guarda, os quatro socos e os dois chutes que sustentam o Muay Thai inteiro. Aprenda o nome, entenda o significado e observe o movimento quantas vezes você quiser.</p>
+      </div>
+      <div class="grid" data-moves="basico"></div>
+      <div class="combos">
+        <h3 class="block-title">Combinações do básico</h3>
+        <p class="block-sub">No treino, o professor vai "cantar" as combinações. Estas são as primeiras que você precisa reconhecer de ouvido.</p>
+        <div class="combo-grid" data-combos="basico"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="level" id="intermediario">
+    <div class="wrap">
+      <div class="level-head">
+        <span class="corner">■ Nível 2 · Corner vermelho</span>
+        <h2>Armas curtas e defesa</h2>
+        <p>Agora entram as armas que fazem o Muay Thai ser único: joelhos, cotovelos, o clinch e as defesas tailandesas. É onde o seu jogo começa a ganhar identidade.</p>
+      </div>
+      <div class="grid" data-moves="intermediario"></div>
+      <div class="combos">
+        <h3 class="block-title">Combinações intermediárias</h3>
+        <p class="block-sub">Misturando distância longa (socos e chutes) com distância curta (joelhos). Observe como o corpo prepara cada transição.</p>
+        <div class="combo-grid" data-combos="intermediario"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="level" id="avancado">
+    <div class="wrap">
+      <div class="level-head">
+        <span class="corner">■ Nível 3 · Faixa de ouro</span>
+        <h2>O arsenal do nak muay</h2>
+        <p>Golpes giratórios, joelhadas saltando e o jogo de derrubadas do clinch. São movimentos de alto risco e alta recompensa — treine sempre com supervisão do seu kru.</p>
+      </div>
+      <div class="grid" data-moves="avancado"></div>
+      <div class="combos">
+        <h3 class="block-title">Combinações avançadas</h3>
+        <p class="block-sub">Sequências que escondem o golpe final atrás dos primeiros movimentos. O segredo está no ritmo, não na força.</p>
+        <div class="combo-grid" data-combos="avancado"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="ropes" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<section class="gloss">
+  <div class="wrap">
+    <h2>Palavras que você vai ouvir no treino</h2>
+    <p class="sub">Além dos golpes, o Muay Thai tem um vocabulário próprio de respeito e tradição. Conhecer estes termos mostra que você entende a arte, não só a luta.</p>
+    <div class="gloss-grid">
+      <div class="gitem"><b>Nak Muay</b><p>Lutador ou praticante de Muay Thai. É o que você se torna quando entra no tatame.</p></div>
+      <div class="gitem"><b>Kru</b><p>Professor, mestre. Uma forma de tratamento que carrega respeito.</p></div>
+      <div class="gitem"><b>Wai Kru Ram Muay</b><p>Dança ritual feita antes da luta para honrar o professor, a família e a arte.</p></div>
+      <div class="gitem"><b>Mongkol</b><p>Adorno sagrado usado na cabeça durante o Wai Kru, colocado e retirado pelo kru.</p></div>
+      <div class="gitem"><b>Prajiad</b><p>Braçadeira trançada usada no braço, tradicionalmente como amuleto de proteção.</p></div>
+      <div class="gitem"><b>Sawasdee / Wai</b><p>Saudação tailandesa, feita com as mãos unidas. Usada para cumprimentar o kru e os colegas.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>Muay Thai em Movimento</b> · dicionário de golpes · <a href="aquecimento-condicionamento.html">aquecimento e condicionamento</a> · <a href="treino-funcional.html">treino funcional</a> · <a href="regras-e-faltas.html">regras e etiqueta</a></p>
+    <p>As animações são ilustrativas — pratique sempre com um professor qualificado.</p>
+  </div>
+</footer>
+
+<script>
+/* ══════════════════════════════════════════════════════════
+   MOTOR DE ANIMAÇÃO — boneco articulado (cinemática direta)
+   Ângulos em graus, eixo Y para baixo (padrão SVG).
+   O lutador olha para a direita.
+══════════════════════════════════════════════════════════ */
+const L = { torso:55, neck:8, headR:12, ua:28, fa:26, th:38, sh:38, foot:12 };
+const HIP = { x:88, y:152 };
+const GROUND_Y = 228;
+
+const GUARD = {
+  hx:0, hy:0,
+  torso:-78,
+  faU:85,  faL:-65,   // braço da frente (ombro→cotovelo, cotovelo→punho)
+  baU:105, baL:-75,   // braço de trás
+  flU:70,  flL:82,    // perna da frente
+  blU:110, blL:98     // perna de trás
+};
+
+const rad = a => a*Math.PI/180;
+const pt = (o,len,ang) => [ o[0]+len*Math.cos(rad(ang)), o[1]+len*Math.sin(rad(ang)) ];
+
+const EASE = {
+  lin: t=>t,
+  in:  t=>t*t,
+  out: t=>1-(1-t)*(1-t),
+  io:  t=>t*t*(3-2*t)
+};
+
+function makeFighter(svg, glove){
+  const NS = 'http://www.w3.org/2000/svg';
+  const mk = (tag, attrs) => {
+    const el = document.createElementNS(NS, tag);
+    for (const k in attrs) el.setAttribute(k, attrs[k]);
+    svg.appendChild(el); return el;
+  };
+  // chão
+  mk('line',{x1:16,y1:GROUND_Y,x2:214,y2:GROUND_Y,stroke:'rgba(244,233,220,.18)','stroke-width':2,'stroke-dasharray':'2 6','stroke-linecap':'round'});
+
+  const backStyle  = {stroke:'#7d6a60','stroke-width':5,'stroke-linecap':'round',fill:'none'};
+  const frontStyle = {stroke:'#f4e9dc','stroke-width':5.5,'stroke-linecap':'round',fill:'none'};
+
+  const el = {
+    bLeg:  mk('polyline', backStyle),
+    bArm:  mk('polyline', backStyle),
+    bGlove:mk('circle',{r:5.5,fill:'#9a4038'}),
+    torso: mk('line', {...frontStyle,'stroke-width':6}),
+    head:  mk('circle',{r:L.headR,fill:'#f4e9dc'}),
+    fLeg:  mk('polyline', frontStyle),
+    fArm:  mk('polyline', frontStyle),
+    fGlove:mk('circle',{r:6,fill:glove})
+  };
+
+  function setPose(p){
+    const hip = [HIP.x + p.hx, HIP.y + p.hy];
+    const sh  = pt(hip, L.torso, p.torso);
+    const headC = pt(sh, L.neck + L.headR, p.torso);
+
+    const eF = pt(sh, L.ua, p.faU), wF = pt(eF, L.fa, p.faL);
+    const eB = pt(sh, L.ua, p.baU), wB = pt(eB, L.fa, p.baL);
+    const kF = pt(hip, L.th, p.flU), fF = pt(kF, L.sh, p.flL);
+    const kB = pt(hip, L.th, p.blU), fB = pt(kB, L.sh, p.blL);
+    const toe = (f,k)=> pt(f, L.foot, f[0]>=k[0] ? 8 : -172); // pezinho apontando pra frente
+
+    const line = a => a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+    el.torso.setAttribute('x1',hip[0]); el.torso.setAttribute('y1',hip[1]);
+    el.torso.setAttribute('x2',sh[0]);  el.torso.setAttribute('y2',sh[1]);
+    el.head.setAttribute('cx',headC[0]); el.head.setAttribute('cy',headC[1]);
+    el.fArm.setAttribute('points', line([sh,eF,wF]));
+    el.bArm.setAttribute('points', line([sh,eB,wB]));
+    el.fLeg.setAttribute('points', line([hip,kF,fF,toe(fF,kF)]));
+    el.bLeg.setAttribute('points', line([hip,kB,fB,toe(fB,kB)]));
+    el.fGlove.setAttribute('cx',wF[0]); el.fGlove.setAttribute('cy',wF[1]);
+    el.bGlove.setAttribute('cx',wB[0]); el.bGlove.setAttribute('cy',wB[1]);
+  }
+  return { setPose };
+}
+
+/* ── Poses parciais reutilizáveis ── */
+const P = {
+  jabExt:   {faU:-4, faL:2,  torso:-72, hx:7},
+  crossExt: {baU:-4, baL:2,  torso:-66, hx:11},
+  hookWind: {faU:55, faL:-35, torso:-88, hx:-3},
+  hookHit:  {faU:-8, faL:18, torso:-64, hx:8},
+  upWind:   {baU:95, baL:-100, torso:-70, hy:6},
+  upHit:    {baU:55, baL:-95, torso:-84, hy:-2, hx:4},
+  teepCh:   {flU:-35, flL:60, torso:-88},
+  teepHit:  {flU:-6, flL:4, torso:-96, hx:-3, faU:120, faL:-45, baU:130, baL:-60},
+  lowCh:    {blU:60, blL:70, torso:-92, hx:2, baU:120, baL:-100},
+  lowHit:   {blU:6, blL:16, torso:-106, hx:5, baU:135, baL:-115},
+  midHit:   {blU:-8, blL:0, torso:-112, hx:5, baU:140, baL:-120},
+  highHit:  {blU:-32, blL:-42, torso:-118, hx:5, baU:145, baL:-125},
+  kneeHit:  {blU:-18, blL:80, hx:9, torso:-84, faU:25, faL:35, baU:30, baL:45},
+  elbWind:  {faU:35, faL:-100, torso:-86},
+  elbHit:   {faU:-6, faL:-178, torso:-66, hx:8},
+  elbDnW:   {faU:-60, faL:-125, torso:-88},
+  elbDnH:   {faU:30, faL:-160, torso:-70, hy:4, hx:5},
+  spinW:    {torso:-100, hx:-5, baU:60, baL:-125},
+  spinH:    {torso:-56, hx:13, baU:-6, baL:-178},
+  checkUp:  {flU:-30, flL:88, hy:2},
+  clinchA:  {faU:-22, faL:-2, baU:-16, baL:4, torso:-84},
+  clinchB:  {faU:-18, faL:8, baU:-12, baL:12, torso:-80, hy:3},
+  lean:     {torso:-106, hy:3, hx:-6},
+  jump:     {hy:-34, hx:14, blU:-20, blL:85, flU:75, flL:130, faU:25, faL:32, baU:30, baL:45, torso:-84},
+  tumTwist: {torso:-56, faU:30, faL:60, baU:35, baL:72, hx:6, hy:6},
+  elbUpW:   {faU:75, faL:5, torso:-82},
+  elbUpH:   {faU:20, faL:-120, torso:-74, hy:-3, hx:3},
+  elbDiagW: {faU:10, faL:-125, torso:-88},
+  elbDiagH: {faU:-25, faL:-150, torso:-62, hx:7, hy:-2},
+  kneeDiag: {blU:-34, blL:58, hx:8, torso:-78, faU:22, faL:34, baU:28, baL:44},
+  teepSideCh:{flU:-18, flL:66, torso:-90},
+  teepSideHit:{flU:24, flL:22, torso:-102, hx:-5, faU:118, faL:-40, baU:132, baL:-55},
+  bfW:      {torso:-102, hx:-6, baU:72, baL:-118},
+  bfH:      {torso:-52, hx:14, baU:-10, baL:-150},
+  supJump:  {hy:-30, hx:14, blU:-24, blL:82, flU:74, flL:128, baU:-6, baL:2, faU:35, faL:40, torso:-84},
+  axeUp:    {flU:-74, flL:-52, torso:-96, hy:2, faU:70, faL:-30, baU:80, baL:-40},
+  axeDown:  {flU:44, flL:74, torso:-82, hy:3, hx:4},
+  spinKickW:{torso:-104, hx:-6, blU:66, blL:82},
+  spinKickH:{torso:-58, hx:12, blU:-8, blL:-4, baU:70, baL:-70},
+  flyElbowUp:{hy:-30, hx:12, blU:-18, blL:86, flU:70, flL:122, faU:-55, faL:-120, torso:-82},
+  flyElbowHit:{hy:-16, hx:8, blU:-6, blL:70, flU:80, flL:120, faU:30, faL:-160, torso:-70},
+  stepKnee: {blU:-26, blL:70, hy:-12, hx:9, torso:-82, faU:24, faL:34, baU:30, baL:46}
+};
+
+/* Cada animação = sequência de passos {p: pose parcial, d: duração ms, e: easing, hold: pausa} */
+const ANIMS = {
+  idle: [
+    {p:{hy:2, faU:88, baU:108}, d:700, e:'io'},
+    {p:{}, d:700, e:'io'}
+  ],
+  jab: [ {p:{},d:260}, {p:P.jabExt,d:110,e:'out'}, {p:{},d:210,e:'io',hold:520} ],
+  cross: [ {p:{},d:260}, {p:P.crossExt,d:120,e:'out'}, {p:{},d:230,e:'io',hold:520} ],
+  hook: [ {p:{},d:260}, {p:P.hookWind,d:160,e:'io'}, {p:P.hookHit,d:110,e:'out'}, {p:{},d:250,e:'io',hold:520} ],
+  upper: [ {p:{},d:260}, {p:P.upWind,d:150,e:'io'}, {p:P.upHit,d:120,e:'out'}, {p:{},d:250,e:'io',hold:520} ],
+  teep: [ {p:{},d:260}, {p:P.teepCh,d:150,e:'io'}, {p:P.teepHit,d:110,e:'out'}, {p:P.teepCh,d:130,e:'io'}, {p:{},d:210,e:'io',hold:520} ],
+  lowkick: [ {p:{},d:260}, {p:P.lowCh,d:140,e:'io'}, {p:P.lowHit,d:110,e:'out'}, {p:{},d:280,e:'io',hold:520} ],
+  midkick: [ {p:{},d:260}, {p:P.lowCh,d:140,e:'io'}, {p:P.midHit,d:120,e:'out'}, {p:{},d:290,e:'io',hold:520} ],
+  highkick: [ {p:{},d:260}, {p:P.lowCh,d:150,e:'io'}, {p:P.highHit,d:130,e:'out'}, {p:{},d:310,e:'io',hold:560} ],
+  knee: [ {p:{},d:260}, {p:P.kneeHit,d:150,e:'out'}, {p:{},d:260,e:'io',hold:520} ],
+  elbowH: [ {p:{},d:260}, {p:P.elbWind,d:140,e:'io'}, {p:P.elbHit,d:110,e:'out'}, {p:{},d:250,e:'io',hold:520} ],
+  elbowDown: [ {p:{},d:260}, {p:P.elbDnW,d:160,e:'io'}, {p:P.elbDnH,d:110,e:'out'}, {p:{},d:260,e:'io',hold:540} ],
+  spinElbow: [ {p:{},d:280}, {p:P.spinW,d:170,e:'io'}, {p:P.spinH,d:130,e:'out'}, {p:{},d:300,e:'io',hold:560} ],
+  check: [ {p:{},d:260}, {p:P.checkUp,d:130,e:'out',hold:320}, {p:{},d:210,e:'io',hold:480} ],
+  clinch: [ {p:{},d:300}, {p:P.clinchA,d:240,e:'io'}, {p:P.clinchB,d:300,e:'io'}, {p:P.clinchA,d:300,e:'io'}, {p:{},d:250,e:'io',hold:420} ],
+  lean: [ {p:{},d:260}, {p:P.lean,d:150,e:'out',hold:220}, {p:{},d:220,e:'io',hold:520} ],
+  flyknee: [ {p:{},d:280}, {p:{hx:-9,hy:3},d:160,e:'io'}, {p:P.jump,d:180,e:'out'}, {p:{hy:0,hx:4},d:180,e:'in'}, {p:{},d:220,e:'io',hold:560} ],
+  tum: [ {p:{},d:300}, {p:P.clinchA,d:230,e:'io'}, {p:P.tumTwist,d:200,e:'out'}, {p:{},d:280,e:'io',hold:560} ],
+  upperElbow: [ {p:{},d:260}, {p:P.elbUpW,d:150,e:'io'}, {p:P.elbUpH,d:110,e:'out'}, {p:{},d:250,e:'io',hold:520} ],
+  diagElbow: [ {p:{},d:260}, {p:P.elbDiagW,d:150,e:'io'}, {p:P.elbDiagH,d:110,e:'out'}, {p:{},d:250,e:'io',hold:520} ],
+  diagKnee: [ {p:{},d:260}, {p:P.kneeDiag,d:150,e:'out'}, {p:{},d:260,e:'io',hold:520} ],
+  teepSide: [ {p:{},d:260}, {p:P.teepSideCh,d:150,e:'io'}, {p:P.teepSideHit,d:110,e:'out'}, {p:P.teepSideCh,d:130,e:'io'}, {p:{},d:210,e:'io',hold:520} ],
+  spinBackfist: [ {p:{},d:280}, {p:P.bfW,d:170,e:'io'}, {p:P.bfH,d:130,e:'out'}, {p:{},d:300,e:'io',hold:560} ],
+  superman: [ {p:{},d:280}, {p:{hx:-8,hy:3},d:150,e:'io'}, {p:P.supJump,d:180,e:'out'}, {p:{hy:0,hx:4},d:180,e:'in'}, {p:{},d:230,e:'io',hold:560} ],
+  axekick: [ {p:{},d:260}, {p:P.axeUp,d:180,e:'io',hold:120}, {p:P.axeDown,d:130,e:'out'}, {p:{},d:280,e:'io',hold:540} ],
+  spinkick: [ {p:{},d:280}, {p:P.spinKickW,d:170,e:'io'}, {p:P.spinKickH,d:130,e:'out'}, {p:{},d:300,e:'io',hold:560} ],
+  flyElbow: [ {p:{},d:280}, {p:{hx:-8,hy:3},d:150,e:'io'}, {p:P.flyElbowUp,d:170,e:'out'}, {p:P.flyElbowHit,d:110,e:'out'}, {p:{hy:0,hx:4},d:170,e:'in'}, {p:{},d:230,e:'io',hold:560} ],
+  stepKnee: [ {p:{},d:280}, {p:{hx:-6,hy:2},d:150,e:'io'}, {p:P.stepKnee,d:160,e:'out'}, {p:{},d:260,e:'io',hold:540} ],
+
+  /* combinações */
+  heroCombo: [
+    {p:{},d:340},
+    {p:P.jabExt,d:110,e:'out'}, {p:{hx:3},d:150,e:'io'},
+    {p:P.crossExt,d:120,e:'out'}, {p:{hx:2},d:160,e:'io'},
+    {p:P.lowCh,d:130,e:'io'}, {p:P.lowHit,d:110,e:'out'},
+    {p:{},d:300,e:'io',hold:700}
+  ],
+  comboJabCross: [
+    {p:{},d:300},
+    {p:P.jabExt,d:110,e:'out'}, {p:{hx:3},d:150,e:'io'},
+    {p:P.crossExt,d:120,e:'out'},
+    {p:{},d:260,e:'io',hold:620}
+  ],
+  comboJabCrossLow: [
+    {p:{},d:300},
+    {p:P.jabExt,d:110,e:'out'}, {p:{hx:3},d:150,e:'io'},
+    {p:P.crossExt,d:120,e:'out'}, {p:{hx:2},d:160,e:'io'},
+    {p:P.lowCh,d:130,e:'io'}, {p:P.lowHit,d:110,e:'out'},
+    {p:{},d:290,e:'io',hold:660}
+  ],
+  comboTeepCross: [
+    {p:{},d:300},
+    {p:P.teepCh,d:140,e:'io'}, {p:P.teepHit,d:110,e:'out'}, {p:P.teepCh,d:120,e:'io'}, {p:{hx:2},d:140,e:'io'},
+    {p:P.crossExt,d:120,e:'out'},
+    {p:{},d:270,e:'io',hold:640}
+  ],
+  comboJabCrossMid: [
+    {p:{},d:300},
+    {p:P.jabExt,d:110,e:'out'}, {p:{hx:3},d:150,e:'io'},
+    {p:P.crossExt,d:120,e:'out'}, {p:{hx:2},d:160,e:'io'},
+    {p:P.lowCh,d:130,e:'io'}, {p:P.midHit,d:120,e:'out'},
+    {p:{},d:300,e:'io',hold:660}
+  ],
+  comboCrossKnee: [
+    {p:{},d:300},
+    {p:P.crossExt,d:120,e:'out'}, {p:{hx:4},d:170,e:'io'},
+    {p:P.kneeHit,d:150,e:'out'},
+    {p:{},d:280,e:'io',hold:660}
+  ],
+  comboJabCrossHigh: [
+    {p:{},d:300},
+    {p:P.jabExt,d:110,e:'out'}, {p:{hx:3},d:150,e:'io'},
+    {p:P.crossExt,d:120,e:'out'}, {p:{hx:2},d:170,e:'io'},
+    {p:P.lowCh,d:140,e:'io'}, {p:P.highHit,d:130,e:'out'},
+    {p:{},d:320,e:'io',hold:680}
+  ],
+  comboHookElbow: [
+    {p:{},d:300},
+    {p:P.hookWind,d:150,e:'io'}, {p:P.hookHit,d:110,e:'out'}, {p:{hx:4},d:160,e:'io'},
+    {p:P.elbWind,d:130,e:'io'}, {p:P.elbHit,d:110,e:'out'},
+    {p:{},d:290,e:'io',hold:660}
+  ],
+  comboClinchKneeTum: [
+    {p:{},d:320},
+    {p:P.clinchA,d:240,e:'io'},
+    {p:P.kneeHit,d:150,e:'out'}, {p:P.clinchA,d:180,e:'io'},
+    {p:P.tumTwist,d:200,e:'out'},
+    {p:{},d:300,e:'io',hold:680}
+  ]
+};
+
+/* ── Runner global ── */
+const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const active = new Set();
+let lastT = performance.now();
+
+function makeRunner(svg, animName, glove){
+  const fighter = makeFighter(svg, glove);
+  const steps = ANIMS[animName] || ANIMS.idle;
+  const state = {
+    i:0, t:0, holding:false,
+    from:{...GUARD}, to:{...GUARD, ...steps[0].p},
+    fighter, steps,
+    restart(){ this.i=0; this.t=0; this.holding=false; this.from={...GUARD}; this.to={...GUARD,...this.steps[0].p}; }
+  };
+  if (REDUCED){
+    // sem animação: mostra a pose de impacto do golpe (o passo mais "aberto")
+    let peak = {...GUARD};
+    for (const s of steps){ if (Object.keys(s.p).length > 1) peak = {...GUARD, ...s.p}; }
+    fighter.setPose(peak);
+    return {state, static:true};
+  }
+  fighter.setPose(GUARD);
+  return {state, static:false};
+}
+
+function tick(now){
+  const dt = Math.min(now - lastT, 60);
+  lastT = now;
+  for (const r of active){
+    const s = r.state;
+    const step = s.steps[s.i];
+    s.t += dt;
+    if (!s.holding){
+      const k = Math.min(s.t / step.d, 1);
+      const ek = EASE[step.e || 'lin'](k);
+      const pose = {};
+      for (const key in GUARD) pose[key] = s.from[key] + (s.to[key]-s.from[key])*ek;
+      s.fighter.setPose(pose);
+      if (k >= 1){
+        if (step.hold){ s.holding = true; s.t = 0; }
+        else advance(s);
+      }
+    } else if (s.t >= step.hold){
+      advance(s);
+    }
+  }
+  requestAnimationFrame(tick);
+}
+function advance(s){
+  s.from = {...s.to};
+  s.i = (s.i + 1) % s.steps.length;
+  if (s.i === 0) s.from = {...s.to}; // volta ciclando a partir da pose atual
+  s.to = {...GUARD, ...s.steps[s.i].p};
+  s.t = 0; s.holding = false;
+}
+requestAnimationFrame(tick);
+
+/* ══════════════════════════════════════════════════════════
+   CONTEÚDO — golpes por nível
+══════════════════════════════════════════════════════════ */
+const LEVEL_COLORS = { basico:'#5b90cc', intermediario:'#e23b2e', avancado:'#e8b54a' };
+
+const MOVES = {
+basico: [
+  { nome:'Guarda', translit:'JOT MUAY', script:'', sig:'"postura de luta"', anim:'idle',
+    desc:'A base de tudo. Pés na largura dos ombros, um passo à frente, mãos protegendo o rosto e queixo baixo. No Muay Thai a guarda é mais alta e ereta que no boxe, pronta para defender chutes.',
+    passos:['Pé da frente apontando para o alvo, pé de trás levemente aberto.','Mãos na altura das sobrancelhas, cotovelos fechados.','Peso distribuído, calcanhares leves — pronto para mover.'],
+    dica:'Tudo sai da guarda e volta para a guarda. Se você aprender só uma coisa no primeiro mês, que seja essa.' },
+  { nome:'Jab', translit:'MAT NA', script:'หมัดหน้า', sig:'"soco da frente"', anim:'jab',
+    desc:'Soco reto com a mão da frente. É a sua régua: mede a distância, incomoda o oponente e abre espaço para todo o resto.',
+    passos:['Estenda a mão da frente em linha reta, girando o punho.','O ombro sobe e protege o queixo.','Volte pelo mesmo caminho, direto para a guarda.'],
+    dica:'O jab não precisa ser forte — precisa ser <b>rápido e constante</b>.' },
+  { nome:'Direto', translit:'MAT TRONG', script:'หมัดตรง', sig:'"soco reto"', anim:'cross',
+    desc:'Soco reto com a mão de trás, o famoso "dois". A força vem do giro do quadril e da pisada do pé de trás, não do braço.',
+    passos:['Gire o pé de trás como se apagasse um cigarro no chão.','O quadril gira junto e empurra o ombro para frente.','O braço estende por último, como a ponta de um chicote.'],
+    dica:'Se o seu calcanhar de trás não girou, você socou <b>só com o braço</b>.' },
+  { nome:'Cruzado', translit:'MAT WIANG', script:'', sig:'"soco em arco"', anim:'hook',
+    desc:'Soco circular, geralmente com a mão da frente, que contorna a guarda do oponente. Conhecido internacionalmente como hook.',
+    passos:['Dobre o cotovelo a 90° e trave o braço nessa posição.','Gire o tronco e o pé da frente juntos — o braço só acompanha.','Alvo: a lateral do queixo ou o corpo.'],
+    dica:'O cruzado é um giro de tronco, não um "tapa" de braço. <b>Cotovelo na altura do punho</b> no impacto.' },
+  { nome:'Uppercut', translit:'MAT SOI DAO', script:'', sig:'"soco que colhe as estrelas"', anim:'upper',
+    desc:'Soco ascendente, de baixo para cima, que passa por dentro da guarda. O nome tailandês é poético: o punho sobe como se fosse colher estrelas.',
+    passos:['Flexione levemente os joelhos e incline o ombro do lado do soco.','Suba o punho em linha vertical, com a palma virada para você.','A força vem das pernas esticando, não do braço puxando.'],
+    dica:'Funciona melhor de perto. De longe, o uppercut avisa que está chegando.' },
+  { nome:'Teep', translit:'THIP', script:'ถีบ', sig:'"empurrar com o pé"', anim:'teep',
+    desc:'O chute frontal de empurrão, marca registrada do Muay Thai. Funciona como um jab de perna: mantém a distância, quebra o ritmo e frustra o avanço do oponente.',
+    passos:['Suba o joelho da perna da frente em direção ao peito.','Estenda a perna empurrando com a planta ou base dos dedos.','Alvo clássico: o abdômen. Recolha o joelho antes de descer o pé.'],
+    dica:'Pense em <b>empurrar</b>, não em chutar. O teep desequilibra mais do que machuca.' },
+  { nome:'Chute Circular', translit:'TE WIANG', script:'', sig:'"chute em arco"', anim:'lowkick',
+    desc:'O chute giratório tailandês, feito com a canela — não com o peito do pé. Na versão baixa (low kick, te kha), castiga a coxa do oponente e rouba a mobilidade dele.',
+    passos:['Dê um pequeno passo diagonal com o pé de apoio e gire-o para fora.','A perna sobe esticada e relaxada, como um bastão.','Atravesse o alvo com a canela e deixe o giro completar o movimento.'],
+    dica:'O segredo é o <b>giro do pé de apoio</b>. Sem ele, o chute perde metade da força e machuca seu joelho.' }
+],
+intermediario: [
+  { nome:'Chute Médio', translit:'TE LAM TUA', script:'', sig:'"chute no tronco"', anim:'midkick',
+    desc:'O mesmo chute circular, agora subindo para as costelas e o braço do oponente. É o golpe que mais pontua no Muay Thai tradicional.',
+    passos:['Mesma mecânica do chute baixo, com o quadril entrando mais no golpe.','O braço do mesmo lado desce para gerar contrapeso.','Imagine a canela atravessando o alvo, não parando nele.'],
+    dica:'Incline o tronco levemente para trás: você ganha alcance e tira sua cabeça da linha de fogo.' },
+  { nome:'Joelhada Reta', translit:'KHAO TRONG', script:'เข่าตรง', sig:'"joelho reto"', anim:'knee',
+    desc:'A arma central do jogo de curta distância. O joelho sobe em linha reta em direção ao abdômen enquanto o quadril projeta o corpo para frente.',
+    passos:['Puxe as mãos para baixo (ou controle o oponente) enquanto o joelho sobe.','Projete o quadril para frente e fique na ponta do pé de apoio.','A ponta do joelho aponta para o alvo; o pé fica em flexão.'],
+    dica:'A joelhada boa vem do <b>quadril indo pra frente</b>, não do joelho subindo alto.' },
+  { nome:'Cotovelada Horizontal', translit:'SOK TAT', script:'ศอกตัด', sig:'"cotovelo que corta"', anim:'elbowH',
+    desc:'O cotovelo cruza a linha do rosto do oponente como uma lâmina horizontal. Curtíssima distância, altíssimo impacto.',
+    passos:['Dobre o braço por completo, mão relaxada perto do próprio ombro.','Gire tronco e quadril, levando o cotovelo em linha horizontal.','O movimento termina com o cotovelo apontando para onde estava o alvo.'],
+    dica:'Cotovelada é <b>giro de corpo com braço travado</b>. Se o braço abrir, virou um empurrão.' },
+  { nome:'Bloqueio de Canela', translit:'CHECK', script:'', sig:'defesa de chute', anim:'check',
+    desc:'A defesa tailandesa clássica contra o chute circular: a perna sobe e a canela intercepta o golpe. Também chamado de "check" no mundo todo.',
+    passos:['Detectou o chute? Suba o joelho do lado atacado.','Canela vertical, pé relaxado, joelho apontando ao ataque.','Mantenha as mãos na guarda — o chute pode ser finta.'],
+    dica:'Melhor errar o bloqueio com a perna em pé do que absorver o chute parado. <b>Suba a perna sempre.</b>' },
+  { nome:'Clinch', translit:'CHAP KHO', script:'จับคอ', sig:'"agarrar o pescoço"', anim:'clinch',
+    desc:'A luta agarrada do Muay Thai. As mãos disputam o controle da nuca e dos braços para desequilibrar, joelhar e derrubar. É um jogo dentro do jogo.',
+    passos:['Busque as mãos por dentro dos braços do oponente.','Controle a nuca com os punhos (não entrelace os dedos atrás da cabeça).','Cotovelos fechados, quadril colado: postura vence força.'],
+    dica:'No clinch, quem tem os braços <b>por dentro</b> tem o controle. Lute pela posição, não pelo aperto.' },
+  { nome:'Esquiva Tailandesa', translit:'LEAN BACK', script:'', sig:'inclinação para trás', anim:'lean',
+    desc:'No Muay Thai, a esquiva preferida é inclinar o tronco para trás sobre a perna de trás, deixando socos e chutes altos passarem — com os olhos sempre no oponente.',
+    passos:['Transfira o peso para a perna de trás.','Incline o tronco para trás, queixo protegido, mãos na guarda.','Volte imediatamente com um contra-ataque: o oponente está aberto.'],
+    dica:'Esquive o <b>mínimo necessário</b>. Se afastar demais, você perde a chance de responder.' },
+  { nome:'Cotovelada Ascendente', translit:'SOK NGAT', script:'ศอกงัด', sig:'"cotovelo que ergue"', anim:'upperElbow',
+    desc:'O cotovelo sobe por dentro, como um uppercut. Enquanto a horizontal contorna a guarda, a ascendente fura o meio dela e busca o queixo do oponente.',
+    passos:['Braço dobrado, cotovelo apontando para baixo perto do corpo.','Suba o cotovelo em linha vertical, empurrando com as pernas.','Alvo: o queixo ou a base do nariz, por dentro da guarda.'],
+    dica:'É a resposta ideal contra quem mantém a <b>guarda alta e fechada</b>: você passa pelo meio.' },
+  { nome:'Cotovelada Diagonal', translit:'SOK CHIANG', script:'ศอกเฉียง', sig:'"cotovelo em diagonal"', anim:'diagElbow',
+    desc:'Desce em diagonal de cima para o rosto, num ângulo entre a horizontal e a descendente. É a cotovelada mais rápida — troca um pouco de potência por velocidade.',
+    passos:['Erga o cotovelo acima da linha do ombro.','Traga-o para baixo em diagonal, cruzando o rosto do oponente.','Recupere a guarda no mesmo caminho.'],
+    dica:'Por ser a mais rápida, é ótima para <b>abrir</b> a troca e criar o corte que atrapalha a visão do oponente.' },
+  { nome:'Joelhada Diagonal', translit:'KHAO CHIANG', script:'เข่าเฉียง', sig:'"joelho em diagonal"', anim:'diagKnee',
+    desc:'A joelhada sobe num ângulo, de baixo para cima e para dentro, mirando as costelas e o fígado. É a joelhada mais usada dentro do clinch.',
+    passos:['Controle o oponente pela nuca ou pelo braço.','Suba o joelho em diagonal, girando levemente o quadril.','Alvo: as costelas flutuantes e a lateral do tronco.'],
+    dica:'No clinch, alterne <b>joelhada reta e diagonal</b>: uma busca o meio, a outra busca as costelas.' },
+  { nome:'Teep Lateral', translit:'THIP KHANG', script:'ถีบข้าง', sig:'"empurrão de lado"', anim:'teepSide',
+    desc:'Variação do teep em que o pé empurra num ângulo lateral, girando levemente o quadril. Útil quando o oponente sai da sua linha reta ou circula para o lado.',
+    passos:['Suba o joelho e gire o quadril do lado de apoio.','Empurre com a lateral ou a planta do pé no alvo.','Recolha e volte à base, sem cair para o lado.'],
+    dica:'Mantém a distância mesmo quando o oponente <b>não está bem à sua frente</b>.' }
+],
+avancado: [
+  { nome:'Chute Alto', translit:'TE KHO', script:'เตะคอ', sig:'"chute no pescoço"', anim:'highkick',
+    desc:'O chute circular no seu ponto mais alto: pescoço e cabeça. Exige quadril solto, confiança na base e muito, muito treino de flexibilidade.',
+    passos:['Mecânica idêntica ao chute médio — o quadril é que dá a altura.','O pé de apoio gira quase 180°; o tronco se inclina para trás.','Chute através do alvo e recupere a guarda girando o corpo de volta.'],
+    dica:'Não force altura com a perna: <b>a altura vem do giro do quadril</b> e da inclinação do tronco.' },
+  { nome:'Cotovelada Giratória', translit:'SOK KLAP', script:'ศอกกลับ', sig:'"cotovelo de volta"', anim:'spinElbow',
+    desc:'Você gira as costas por uma fração de segundo e o cotovelo de trás chega como um chicote invertido. Um dos golpes mais espetaculares — e arriscados — da arte.',
+    passos:['Dê um passo cruzando a linha central para iniciar o giro.','Olhe por cima do ombro e encontre o alvo antes do cotovelo.','O cotovelo viaja na horizontal; o giro do corpo faz o resto.'],
+    dica:'Use depois de um golpe que <b>já girou seu corpo</b> (como um cruzado que errou). O giro nunca começa do zero.' },
+  { nome:'Cotovelada Descendente', translit:'SOK SAP', script:'ศอกสับ', sig:'"cotovelo que pica"', anim:'elbowDown',
+    desc:'O cotovelo sobe e desce em diagonal, como um machado. É a cotovelada dos cortes: procura a testa e o supercílio do oponente.',
+    passos:['Suba o cotovelo dobrado acima da linha da própria cabeça.','Desça em diagonal, deixando o peso do corpo cair junto.','Recolha rápido — seu rosto ficou exposto durante o golpe.'],
+    dica:'Encaixa bem quando o oponente <b>abaixa a cabeça</b> para entrar no clinch.' },
+  { nome:'Joelhada Saltando', translit:'KHAO LOI', script:'เข่าลอย', sig:'"joelho flutuante"', anim:'flyknee',
+    desc:'A joelhada que decola: você salta em direção ao oponente e o joelho chega com o peso do corpo inteiro. Golpe de finalização e de highlight.',
+    passos:['Dê um ou dois passos de aproximação para ganhar impulso.','Salte impulsionando com a perna da frente; o joelho de trás sobe.','Puxe os braços para baixo no impacto e aterrisse já em guarda.'],
+    dica:'O melhor momento é quando o oponente está <b>recuando em linha reta</b> ou preso nas cordas.' },
+  { nome:'Derrubada do Clinch', translit:'TUM', script:'ทุ่ม', sig:'"arremessar"', anim:'tum',
+    desc:'A arte de derrubar dentro do clinch: girar, puxar e projetar o oponente no chão usando o desequilíbrio dele. Cada queda pontua e desgasta.',
+    passos:['Estabeleça o controle do clinch primeiro (braços por dentro).','Quebre a postura do oponente puxando a nuca para baixo e para o lado.','Gire o corpo e conduza a queda — sem varrer com a perna, que é falta em algumas regras.'],
+    dica:'Derrubada boa usa o <b>movimento do oponente</b>: quando ele empurra, você gira.' },
+  { nome:'Punho Giratório', translit:'MAT WIANG KLAP', script:'หมัดเหวี่ยงกลับ', sig:'"punho que volta girando"', anim:'spinBackfist',
+    desc:'O soco giratório: você gira o corpo e o dorso do punho de trás chega em arco, com o impulso da rotação. Espetacular e capaz de nocautear, mas deixa você de costas por um instante.',
+    passos:['Gire sobre o pé da frente, virando as costas por uma fração de segundo.','Encontre o alvo com o olhar por cima do ombro antes do punho.','Estenda o braço na horizontal; acerte com o dorso da mão.'],
+    dica:'Só compensa quando o oponente <b>não espera</b>. Errar te deixa girado e exposto ao contra-ataque.' },
+  { nome:'Soco em Salto', translit:'KRADOT CHOK', script:'กระโดดชก', sig:'"socar saltando"', anim:'superman',
+    desc:'Conhecido como superman punch: você finge um chute ou avança num salto e transforma o impulso num soco reto que cai de cima. É finta e potência no mesmo movimento.',
+    passos:['Insinue um avanço ou um chute com a perna de trás.','Impulsione o corpo para frente num pequeno salto.','Solte o soco de cima enquanto o corpo ainda vem para frente.'],
+    dica:'Vive da <b>finta</b>: se o oponente não acreditar no primeiro movimento, o soco chega sozinho e avisado.' },
+  { nome:'Chute Descendente', translit:'TE KHOK', script:'เตะโขก', sig:'"chute que desce como machado"', anim:'axekick',
+    desc:'A perna sobe bem alto e desce como um machado sobre a cabeça ou o ombro do oponente, atingindo com o calcanhar ou a planta. Raro, surpreendente e difícil de defender por vir de cima.',
+    passos:['Levante a perna esticada o mais alto que sua flexibilidade permitir.','Deixe-a cair com força sobre o alvo, usando o peso do corpo.','Recupere a base rapidamente — você fica em um pé só no fim.'],
+    dica:'Depende de <b>flexibilidade</b>. Treine o chute alto antes de sonhar com o descendente.' },
+  { nome:'Chute Giratório', translit:'TE KLAP LANG', script:'เตะกลับหลัง', sig:'"chute girando por trás"', anim:'spinkick',
+    desc:'Você gira o corpo e a perna de trás chega reta, com o calcanhar, carregando toda a força da rotação. Um dos golpes mais potentes — e mais arriscados — do arsenal.',
+    passos:['Gire sobre o pé da frente, virando as costas ao oponente.','Olhe por cima do ombro para mirar antes de soltar a perna.','Estenda a perna reta atingindo com o calcanhar, e complete o giro.'],
+    dica:'Como todo golpe giratório, use depois de algo que <b>já girou seu corpo</b>. Nunca comece o giro do nada.' },
+  { nome:'Cotovelada Voadora', translit:'KRADOT SOK', script:'กระโดดศอก', sig:'"cotovelada saltando"', anim:'flyElbow',
+    desc:'A cotovelada descendente, agora com um salto: você decola em direção ao oponente e o cotovelo cai de cima com o peso do corpo inteiro. Golpe de finalização e de puro espetáculo.',
+    passos:['Aproxime-se e salte impulsionando com a perna da frente.','No ápice do salto, traga o cotovelo de cima para baixo.','Puxe o oponente com a outra mão, se possível, e aterrisse em guarda.'],
+    dica:'Melhor contra quem está <b>preso nas cordas</b> ou recuando sem sair da linha reta.' },
+  { nome:'Joelhada com Pisão', translit:'KHAO YIAP', script:'เข่าเหยียบ', sig:'"joelho que pisa e sobe"', anim:'stepKnee',
+    desc:'Técnica do Muay Boran: você pisa na coxa ou no joelho do oponente para ganhar altura e cravar a joelhada no rosto. Difícil na luta moderna, mas parte da herança da arte.',
+    passos:['Use a mão para controlar o oponente e criar a estrutura.','Pise firme na coxa ou no quadril dele para subir.','Crave a joelhada de cima enquanto ganha a altura do apoio.'],
+    dica:'É mais <b>demonstração de herança</b> do que golpe de ringue — raríssima em luta, linda no wai kru.' }
+]
+};
+
+const COMBOS = {
+basico: [
+  { nome:'Um-Dois', anim:'comboJabCross', chain:['Jab','Direto'],
+    desc:'A combinação mais importante das lutas em pé. O jab abre a guarda, o direto entra pelo espaço.' },
+  { nome:'Um-Dois + Low Kick', anim:'comboJabCrossLow', chain:['Jab','Direto','Low Kick'],
+    desc:'A assinatura do Muay Thai: as mãos ocupam a atenção lá em cima enquanto a canela castiga a coxa.' }
+],
+intermediario: [
+  { nome:'Teep + Direto', anim:'comboTeepCross', chain:['Teep','Direto'],
+    desc:'O teep empurra e desequilibra; quando o oponente se reorganiza, o direto já está no caminho.' },
+  { nome:'Um-Dois + Chute Médio', anim:'comboJabCrossMid', chain:['Jab','Direto','Te Lam Tua'],
+    desc:'A versão pontuadora do um-dois: os socos escondem o chute que sobe para as costelas.' },
+  { nome:'Direto + Joelhada', anim:'comboCrossKnee', chain:['Direto','Khao Trong'],
+    desc:'O direto encurta a distância e o corpo já está em posição de projetar o joelho para frente.' }
+],
+avancado: [
+  { nome:'Um-Dois + Chute Alto', anim:'comboJabCrossHigh', chain:['Jab','Direto','Te Kho'],
+    desc:'Os socos baixam a guarda e a atenção do oponente; o chute chega por cima, onde ninguém está olhando.' },
+  { nome:'Cruzado + Cotovelada', anim:'comboHookElbow', chain:['Cruzado','Sok Tat'],
+    desc:'Se o cruzado erra ou é bloqueado, o mesmo giro de corpo continua e vira cotovelada. Distância curta, dano dobrado.' },
+  { nome:'Clinch + Joelho + Tum', anim:'comboClinchKneeTum', chain:['Chap Kho','Khao','Tum'],
+    desc:'A sequência completa do jogo agarrado: controlar, joelhar e, quando o oponente reage, derrubar.' }
+]
+};
+
+/* ══════════════════════════════════════════════════════════
+   RENDERIZAÇÃO DOS CARDS
+══════════════════════════════════════════════════════════ */
+function svgStage(anim, label){
+  return `<div class="stage">
+    <svg data-fighter data-anim="${anim}" viewBox="0 0 230 250" role="img" aria-label="Animação demonstrando: ${label}"></svg>
+    <button class="replay" type="button" title="Reiniciar animação">↺ repetir</button>
+  </div>`;
+}
+
+for (const lvl in MOVES){
+  const grid = document.querySelector(`[data-moves="${lvl}"]`);
+  grid.innerHTML = MOVES[lvl].map(m=>`
+    <article class="card">
+      ${svgStage(m.anim, m.nome)}
+      <div class="info">
+        <h3>${m.nome}</h3>
+        <p class="thai">${m.translit}${m.script?`<span class="script">· ${m.script}</span>`:''} <em>${m.sig}</em></p>
+        <p class="desc">${m.desc}</p>
+        <details>
+          <summary>Como fazer</summary>
+          <ol>${m.passos.map(p=>`<li>${p}</li>`).join('')}</ol>
+          <p class="dica">${m.dica}</p>
+        </details>
+      </div>
+    </article>`).join('');
+}
+for (const lvl in COMBOS){
+  const grid = document.querySelector(`[data-combos="${lvl}"]`);
+  grid.innerHTML = COMBOS[lvl].map(c=>`
+    <article class="card">
+      ${svgStage(c.anim, c.nome)}
+      <div class="info">
+        <h3>${c.nome}</h3>
+        <p class="combo-chain">${c.chain.map(x=>`<span>${x}</span>`).join('<i>→</i>')}</p>
+        <p class="desc">${c.desc}</p>
+      </div>
+    </article>`).join('');
+}
+
+/* instancia lutadores + observa visibilidade */
+const observer = new IntersectionObserver(entries=>{
+  for (const en of entries){
+    const r = en.target.__runner;
+    if (!r || r.static) continue;
+    if (en.isIntersecting) active.add(r); else active.delete(r);
+  }
+},{ threshold:.15 });
+
+document.querySelectorAll('svg[data-fighter]').forEach(svg=>{
+  const sec = svg.closest('section.level');
+  const glove = sec ? LEVEL_COLORS[sec.id] : '#e8b54a';
+  const runner = makeRunner(svg, svg.dataset.anim, glove);
+  svg.__runner = runner;
+  observer.observe(svg);
+});
+
+document.querySelectorAll('.replay').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const r = btn.parentElement.querySelector('svg').__runner;
+    if (r && !r.static) r.state.restart();
+  });
+});
+
+/* tabs */
+const tabs = document.querySelectorAll('.tab');
+tabs.forEach(t=>t.addEventListener('click', ()=>{
+  tabs.forEach(x=>x.classList.toggle('on', x===t));
+  document.querySelectorAll('section.level').forEach(s=>s.classList.toggle('on', s.id===t.dataset.lvl));
+  window.scrollTo({top: document.querySelector('nav.levels').offsetTop, behavior:'smooth'});
+}));
+</script>
+</body>
+</html>
