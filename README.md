@@ -19,8 +19,8 @@ As quatro páginas se linkam entre si pelo topo e pelo rodapé.
 
 ## Como ver localmente
 
-Abra o `index.html` no navegador. Para os links entre páginas funcionarem,
-mantenha os cinco arquivos `.html` na mesma pasta.
+Abra o `index.html` no navegador. Para os links entre páginas e os ícones
+funcionarem, mantenha os cinco arquivos `.html` e a pasta `assets/` juntos.
 
 Se quiser servir localmente:
 
